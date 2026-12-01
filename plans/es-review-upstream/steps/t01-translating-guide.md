@@ -1,6 +1,6 @@
 ---
 id: t01-translating-guide
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - TRANSLATING.md
@@ -14,7 +14,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command (test -s TRANSLATING.md, grep CONTRIBUTING and README, build.py --check, git diff --check) passed on 2026-11-30"
 ---
 # Add the translation guide and link the Spanish edition
 
