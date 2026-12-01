@@ -49,10 +49,10 @@ flowchart TB
     accTitle: Folding everything and demanding only a sufficient prefix are different controls over work
     accDescr: Two parallel tracks over the same timecards of 19, 19 and 19 hours with running totals 19, 38 and 57. In the unrestricted fold, an ordinary reduce processes every available card and returns the final accumulator, and it has no built-in early stop. In the demand-limited stream, the consumer computes the next total, checks the stop boundary, includes the crossing card whose total is 57, and then never makes a fourth request.
     subgraph DEMAND["Demand-limited stream"]
-        D1["card 19: total 19"] --> D2["card 19: total 38"] --> D3["card 19: total 57, over 40: the crossing card is included"] --> D4["stop asking"] -.-> D5["request for card 4: never made"]
+        D1["19-hour card: total 19"] --> D2["19-hour card: total 38"] --> D3["19-hour card: total 57, over 40: the crossing card is included"] --> D4["stop asking"] -.-> D5["request for card 4: never made"]
     end
     subgraph FOLD["Unrestricted fold: reduce"]
-        F1["card 19: total 19"] --> F2["card 19: total 38"] --> F3["card 19: total 57"] --> F4["every remaining card"] --> F5["final accumulator: no built-in early stop"]
+        F1["19-hour card: total 19"] --> F2["19-hour card: total 38"] --> F3["19-hour card: total 57"] --> F4["every remaining card"] --> F5["final accumulator: no built-in early stop"]
     end
     classDef never stroke-dasharray: 5 3
     class D5 never

@@ -1,6 +1,6 @@
 ---
 id: s04-fix-lessons-and-guides
-status: pending
+status: done
 depends_on: [s03-fix-concepts]
 touches:
   - lessons/**
@@ -12,7 +12,7 @@ gate: test -s plans/es-review-upstream/records/s04-fix-lessons-and-guides.md && 
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate (record non-empty, book build --check, git diff --check) passed; study-guides and curriculum build --check passed; 2026-11-30"
 ---
 # Fix the confirmed source issues in the lessons, the study guides and the curriculum
 

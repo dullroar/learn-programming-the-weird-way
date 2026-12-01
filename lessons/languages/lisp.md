@@ -78,7 +78,7 @@ See [exercises](../exercises.md#b10-lisp-swap-the-method-combination-verified).
 ## Quirks
 
 - **`LOOP` clause order matters.** Move `until` above `collect` and the crossing card is dropped. This is the same trap as Haskell's `takeWhile` ([why `span`](haskell.md)).
-- **Definitions must run in order.** A class must exist before another can inherit from it, so `defcard` goes tail first. Implementations differ on whether a forward reference is a warning.
+- **Definitions run in order.** This program defines `defcard` tail first so that each superclass is already defined. CLOS allows a forward reference, but implementations differ on whether it is a warning.
 - **`sql-quote` does not escape.** Every value is a number or one of four fixed words; do not reuse it for anything else.
 - **No formatter exists** for Common Lisp; layout follows Emacs `lisp-mode` indentation by hand.
 

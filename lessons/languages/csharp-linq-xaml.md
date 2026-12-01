@@ -68,7 +68,7 @@ Why two nested `Enumerable.Repeat(..., 1)`? C# allows only a few expression shap
 
 ### LinqChallenge2: query syntax all the way down
 
-[`LinqChallenge2/Program.cs` L53](../../src/LinqChallenge2/Program.cs#L53) onward is the same demo as nearly all `from`/`where`/`let`/`select`. Where a `let` has to smuggle in a `void` call ([L71-72](../../src/LinqChallenge2/Program.cs#L71-L72)), it is wrapped in a throwaway one-row query: `from _track in Enumerable.Repeat(0, 1) ...`. Turtles all the way down, on purpose. Things that cannot be query syntax (`Aggregate`, `Repeat`, `ToList`, `Sum`, `Single`, `AsEnumerable`) are listed in the [README](../../src/LinqChallenge2/README.md).
+[`LinqChallenge2/Program.cs` L53](../../src/LinqChallenge2/Program.cs#L53) onward is the same demo, written almost entirely with `from`/`where`/`let`/`select`. Where a `let` has to smuggle in a `void` call ([L71-72](../../src/LinqChallenge2/Program.cs#L71-L72)), it is wrapped in a throwaway one-row query: `from _track in Enumerable.Repeat(0, 1) ...`. Turtles all the way down, on purpose. Things that cannot be query syntax (`Aggregate`, `Repeat`, `ToList`, `Sum`, `Single`, `AsEnumerable`) are listed in the [README](../../src/LinqChallenge2/README.md).
 
 ### What did we just learn?
 

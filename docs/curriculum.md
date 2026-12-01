@@ -51,7 +51,7 @@ A week has the same four steps. They come from the [study guides](../lessons/stu
 
 1. **Identify the machine.** Read the guide and the opening of the book chapter. Find the loop, the state, the clock, the decision and the commit.
 2. **Trace one run.** Follow the guide's fixed run by hand. Write the state before and after each step.
-3. **Predict, then run.** Write your prediction in the log file and commit it. Then run the verified exercise in the sandbox. The commit time proves the order. Compare the two.
+3. **Predict, then run.** Write your prediction in the log file and commit it. Then run the verified exercise in the sandbox. The commit fixes your prediction before the run. Put the commit id in the run log to tie the two together. Compare the two.
 4. **Prove.** Answer the guide's evidence question. A claim needs a test that can fail.
 
 All programs use fictional **DEMO ONLY** data. Read the source first. Run it only in the sandbox. See [Running things safely](../lessons/exercises.md#running-things-safely).
