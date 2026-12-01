@@ -1,6 +1,6 @@
 ---
 id: v01-verify-two-claims
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - plans/bow/records/v01-verified.md
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/bow/records/v01-verified.md && grep -Eq '^si-045: (correct|wrong)' plans/bow/records/v01-verified.md && grep -Eq '^si-046: (correct|wrong)' plans/bow/records/v01-verified.md
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-01T18:31:15Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Operator: check two technical claims against the documentation
 
