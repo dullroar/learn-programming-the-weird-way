@@ -98,6 +98,8 @@ Pair each weird program with the small, idiomatic version of the same behavior (
 - **By language**, if you want to deepen the one you use: [languages/](languages/README.md).
 - **By mechanism**, if you want to explore an unfamiliar way of computing: [patterns](patterns.md). A reader who arrives for C# may meet Haskell's laziness and realize both raise the same question: *when does the computation actually run?* One who arrives for COBOL's `ALTER` meets Make's restart machinery and CMake's regex registers, which are other ways of keeping control state outside ordinary variables. That cross-pollination is the point.
 
+The book has four parts. Part I, Concepts, has chapters 1 to 10. Part II, Languages, has chapters 11 to 25. Part III, Patterns and problems, has chapters 26 and 27. Part IV, Practice, has chapters 28 and 29. This introduction, the map "By goal" and the opening map of each part have no chapter number. The final index has no number either.
+
 Then see [goals](goals.md), what was [overcome](problems-overcome.md), what is still [blocked](blocking-problems.md) and the [exercises](exercises.md).
 
 ### Three documents
