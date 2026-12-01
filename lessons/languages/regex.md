@@ -64,7 +64,7 @@ The whole pattern ([`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L24-
 
 (Plus a pulse tail.) The C host compiles it, registers one dispatcher, calls `pcre2_match` once and prints the file. The callout string is an opcode: `init`, `gate` (returns 1 once the total is over 40 to fail the branch and end the loop), `book`, `commit`. **PCRE2 supplies the iteration, the category walk and the backtracking.**
 
-- **The optimizer caveat is the lesson.** Callouts only mean something if the engine visits them. The program compiles with `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) and avoids the JIT, which does not support callouts. This is **implementation-permitted**, and the README did not test what the optimizer would elide with the flags removed.
+- **The optimizer caveat is the lesson.** Callouts only mean something if the engine visits them. The program compiles with `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) and does not use the JIT, so the interpreter runs every callout in the order of the pattern. This is **implementation-permitted**, and the README did not test what the optimizer would elide with the flags removed.
 - **State in a C struct does not rewind on backtracking**, unlike Perl's `local`. That suits this program: nothing is ever undone.
 - **A negative callout return aborts the match** with the callout's code, deliberately not `-1`, which means "no match" and would be mistaken for the expected result.
 
@@ -116,7 +116,7 @@ Never as an application design. But callouts and code blocks are legitimate in *
 
 - Perl regex code blocks need package variables; `strict` and `local` interact.
 - Perl's `no warnings 'regexp'` is needed to silence the "null iteration" warning on a dynamic loop body.
-- PCRE2 JIT does not support callouts; flags can change whether callouts fire.
+- PCRE2 flags can change whether callouts fire: the optimizer can skip callout points unless you switch it off. The JIT runs callouts, but with fewer details in the callout block.
 - pcre2grep callouts fail silently if the program path is not absolute.
 - .NET `Match` on failure exposes no captures.
 - CMake's regex is the weakest of all of them (no counted repetition, lookahead or backreferences); see [Make and CMake](make-cmake.md#cmake).

@@ -201,7 +201,7 @@ Label every behavior by the strength of its promise (see [Three kinds of knowled
 | `ACCEPT ... FROM ENVIRONMENT` blanks the field when the variable is unset | **implementation-permitted** | This is how the tested runtime behaves. The weird program turns it into a table subscript on purpose (see below). |
 | The program needs `mkdir` and `sqlite3` on the host | **implementation-permitted** | These are host commands, not COBOL. |
 
-Nothing in the two COBOL entries is merely *accidentally exploited*. `ALTER` has a documented place in the compiler's history, which is not the same as an accident. The label exists for programs like the [Make entry](make-and-cmake.md), whose restart behavior nobody promised.
+Nothing in the two COBOL entries is merely *accidentally exploited*. `ALTER` has a documented place in the compiler's history, which is not the same as an accident. The label exists for programs like the [Make entry](make-and-cmake.md), whose use of the documented restart as a loop is the stunt.
 
 **Costs to be able to state.**
 

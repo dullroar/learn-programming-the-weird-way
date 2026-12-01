@@ -83,7 +83,7 @@ The book's picture of a machine: a state, an allowed step and an invariant that 
 
 ## Trace one run
 
-With hours 15, 19, 12, here is the *same machine* in three substances. Each was verified by running a scratch copy in the sandbox.
+With hours 15, 19, 12, here is the *same machine* in three substrates. Each was verified by running a scratch copy in the sandbox.
 
 | Step | `cobol-weird`: target of `NEXT-CARD`, headroom | `make-gnu`: files at pass start, total | `ex-weird`: mark `t` (tape line), instruction |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ With hours 15, 19, 12, here is the *same machine* in three substances. Each was 
 | card 2 (19) | Debugging, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
 | card 3 (12) | **FINISH-RUN**, 93 (the add overflowed and left 93) | three files, 46 | 46, `"` (a comment: stop) |
 
-Read across. Three different substances hold the same facts: a jump target and a number, a set of files, a position on a tape. The invariant "the total equals the sum of the hours" is true in every column, but you must *compute* it differently. In COBOL it is `headroom - 59` until the overflow. In Make it is the length of the `x` list built from the files. In Ex it is the number under the mark.
+Read across. Three different substrates hold the same facts: a jump target and a number, a set of files, a position on a tape. The invariant "the total equals the sum of the hours" is true in every column, but you must *compute* it differently. In COBOL it is `headroom - 59` until the overflow. In Make it is the length of the `x` list built from the files. In Ex it is the number under the mark.
 
 **Look at the stopped state.** In COBOL, `WS-HEADROOM` held 93 *twice*: once after a successful add and once after a failed one. A field that holds the same value at two different moments with two different meanings is a sign that the program's state is partly elsewhere: here, in the jump target.
 
@@ -129,7 +129,7 @@ A language can hide control state from you in two ways. It can store it *in data
 | A size error leaves the receiving field unchanged | **guaranteed** | Specified COBOL semantics. |
 | `ALTER` is accepted by the compiler | **implementation-permitted** | Deleted from the standard in 2002; GnuCOBOL still runs it. |
 | `>in` holds the parse offset and may be written | **guaranteed** that it exists | Where it points after `>in @` is system-specific. |
-| Make re-executes itself after remaking an included makefile | **implementation-permitted** | GNU Make's documented behavior. |
+| Make re-executes itself after remaking an included makefile | **guaranteed** | GNU Make's documented behavior. The stunt is the use of the restart as a loop. |
 | Using that restart as a loop, with a recipe that expands to nothing not counting as a remake | **accidentally exploited** | The book's own example. |
 | The main `MATCHES` runs even when the CMake stop test already said stop | **accidentally exploited** | Observed, and needed to log the last card. |
 | Method combination `or` stops at the first true method | **guaranteed** | Defined by ANSI Common Lisp. |
