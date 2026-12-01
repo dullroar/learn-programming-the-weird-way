@@ -17,6 +17,8 @@ Start here: **[Intro: why these lessons exist](intro.md)**
 | **Study guides**: traces, predictions and evidence for advanced readers | [study-guides/](study-guides/README.md) |
 | **Curriculum**: a 16-week course that sequences the chapters, guides and exercises | [docs/curriculum.md](../docs/curriculum.md) |
 
+In the printed book the pages above form four parts. Part I, Concepts: the map "By computer science concept" and chapters 1 to 10. Part II, Languages: the map "By language" and chapters 11 to 25. Part III, Patterns and problems: the map "By solution pattern", "Problems overcome" (chapter 26) and "Blocking problems" (chapter 27). Part IV, Practice: "Exercises" (chapter 28) and "Answer key" (chapter 29). The introduction and the maps have no chapter number.
+
 Back to the [challenge](../README.md).
 
 For publication commands, see [Building the book](book/README.md), [Building the study guides](book/README.md#building-the-study-guides) and [Building the curriculum](book/README.md#building-the-curriculum).
