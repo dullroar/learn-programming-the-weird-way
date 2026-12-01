@@ -1,6 +1,6 @@
 ---
 id: s03-fix-concepts
-status: pending
+status: done
 depends_on: [s02-fix-entry-readmes]
 touches:
   - lessons/cs-source/**
@@ -12,9 +12,9 @@ touches:
 lane: none
 gate: test -s plans/es-review-upstream/records/s03-fix-concepts.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:49:27Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the confirmed source issues in the concept chapters
 
@@ -46,4 +46,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+(none). Note: `lessons/languages/regex.md` lines 61 and 113 repeat the old JIT claim (SI-021). It is outside `touches`. See the record.

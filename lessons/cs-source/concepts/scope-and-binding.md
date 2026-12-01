@@ -7,7 +7,7 @@ order: 40
 
 ```mermaid
 flowchart TB
-    accTitle: Scope sets the search region for a name, and binding is the value the name resolves to
+    accTitle: Scope sets the search region for a name, and binding links the name to the value it resolves to
     accDescr: Two nested boxes. The outer scope binds x to 10 and y to 20. The inner scope, drawn inside it, binds x to 99. An expression x plus y runs inside the inner scope. The lookup for x finds x equals 99 in the inner scope first, so the outer x is shadowed. The lookup for y finds nothing in the inner scope, so it goes outward and finds y equals 20. The result is 99 plus 20, which is 119.
     subgraph OUT["Outer scope"]
         direction TB

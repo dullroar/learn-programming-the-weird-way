@@ -274,7 +274,7 @@ The consumer asks and the generator answers. This is *pull*: nothing runs until 
 
 ## Referential transparency
 
-An expression is referentially transparent if you can replace it with its value and the program does not change. `2 + 3` is. `readLine()` is not, because it gives a different answer each time. It exists as the rule behind *pure* functions: they are easy to test, to cache, to run in parallel and to rearrange. Effects break it. That is the whole point of [`haskell-weird`](../../src/haskell-weird/README.md): it hides input and output inside a list, so a list that looks like plain data is not plain data. Where it is allowed to be violated, the code must say so loudly.
+An expression is referentially transparent if you can replace it with its value and the program does not change. `2 + 3` is. `readLine()` is not, because its result depends on input from outside, and replacing the call with a value would skip the read. It exists as the rule behind *pure* functions: they are easy to test, to cache, to run in parallel and to rearrange. Effects break it. That is the whole point of [`haskell-weird`](../../src/haskell-weird/README.md): it hides input and output inside a list, so a list that looks like plain data is not plain data. Where it is allowed to be violated, the code must say so loudly.
 
 ```mermaid
 flowchart LR
@@ -406,7 +406,7 @@ Laziness differs too. Python's `map` and a LINQ `Select` are lazy and run nothin
 
 A **monoid** is a type with an *associative* combining operation and an *identity* value. Integers with `+` and `0` are a monoid. So are strings with concatenation and `""`. A **fold** (also called `reduce` or `Aggregate`) collapses a list into one value by combining the items one at a time, starting from a seed.
 
-When the operation is associative, the grouping does not matter: `(a + b) + c = a + (b + c)`. That lets a fold be split across threads, or restarted from a partial result. When there is an identity, the fold of an empty list has a sensible answer: the seed.
+When the operation is associative, the grouping does not matter: `(a + b) + c = a + (b + c)`. That lets a fold be split across threads, if each part starts from the identity and any other seed is used once. When there is an identity, the fold of an empty list has a sensible answer: the seed.
 
 A **scan** (`scanl` in Haskell) is a fold that keeps every partial result: `scanl (+) 0 [10,12,15]` is `[0,10,22,37]`. A running total is a scan. [`haskell`](../../src/haskell/README.md) uses `scanl1` to get every running total of the card hours, then `span` to take the cards until one crosses 40. A fold gives only the last total, and cannot say where to stop. In JavaScript, `reduce` is a fold. It cannot stop early by itself, because it must walk the whole array (it has no `break`). Stopping needs `some`, `find`, a generator or a different tool. [`javascript-weird`](../../src/javascript-weird/README.md) shows each of these.
 
