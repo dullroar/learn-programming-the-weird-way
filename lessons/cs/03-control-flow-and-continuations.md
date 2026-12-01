@@ -8,6 +8,12 @@ For an advanced reading path with traces and experiments, see the [state and con
 
 In COBOL it is the target of a `GO TO` that `ALTER` can change. In Forth it is the parse position `>in`, which the program can move backward. In GNU Make it is the set of files that exist, and the build restarts when a makefile is remade. In XAML it is the order of the elements in the document. Each of these is a *continuation* in disguise: the rest of the computation, stored as something other than a stack frame. This chapter gives you the vocabulary: structured programming, recursion, fixed points, coroutines, continuations and self-modifying code. It ends with an idea about *when* code runs: logical clocks, where time is a count of events. The tar entries use it. Events, callbacks and the event loop, where something else calls your code, have their own chapter later in this part.
 
+**After this chapter you can:**
+
+- Name where an entry keeps its control (a `GO TO` target, the parse position, the set of files that exist) and trace one step of it.
+- Explain a continuation as the rest of the computation stored as something other than a stack frame, and give one example.
+- Predict what changes in the next step when code rewrites its own jump target or a build restarts.
+
 ## Control flow
 
 Control flow is the order in which a program's steps run: one after another, a choice between branches, a repetition, a call and a return, or a jump. It exists as a separate idea because "what happens next?" is a different question from "what is the data?". Most languages weld control flow to two things: the *program counter* and the *call stack*. The entries in this repository pull it loose and keep it somewhere else. In COBOL it lives in the target of a `GO TO`. In Forth it lives in the text interpreter's parse position. In Make it lives in which files exist. Seeing it move is the best way to understand that it is a thing you can name.

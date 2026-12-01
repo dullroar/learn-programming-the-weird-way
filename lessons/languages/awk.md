@@ -2,6 +2,12 @@
 
 Entries: [`src/awk`](../../src/awk/README.md) (portable POSIX awk, one `while` in a `BEGIN` block) and [`src/awk-weird`](../../src/awk-weird/README.md) (gawk: a stream of random bytes cut up by a regular expression, and no loop, `if`, function or random-number call).
 
+**After this lesson you can:**
+
+- Predict what the gawk-only entry does under mawk (no `RT`, so the stop rule never fires) and say why.
+- Explain how pattern-action rules put the loop outside the program text.
+- Explain why portable awk is a real constraint, and why a failure under another awk is silent.
+
 ## What makes AWK special
 
 An awk program is a list of **pattern-action rules**, and the language runs them in a loop you never write: read a record, split it into fields, run every rule whose pattern matches, repeat. `BEGIN` runs before the first record and `END` after the last. Variables spring into existence as `""` or `0`, whichever the context wants. This is why awk programs are short, and why the "loop" in the weird entry is not in the program.

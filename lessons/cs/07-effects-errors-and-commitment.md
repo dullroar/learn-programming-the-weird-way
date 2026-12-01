@@ -8,6 +8,12 @@ A program that does nothing outside itself is a very expensive heater. Useful pr
 
 The entries here play with all three. A regex engine runs the whole demo and then *fails on purpose*, so what survives the failure becomes the lesson. A constraint violation, an arithmetic overflow or a program's exit code *is* the stop rule. A database transaction commits only when the work is complete. The concepts below give each of these a name and a reason: side effects, effect systems, exceptions, exit status, constraints, backtracking, the cut, transactions, idempotence and thread safety.
 
+**After this chapter you can:**
+
+- Distinguish the side effect, the error and the commitment in an entry, and say when each one happens.
+- Predict what survives when a program fails on purpose, for example after a rollback, a non-zero exit status or a cut.
+- Explain why a step that may run twice must be idempotent.
+
 ## Side effects
 
 A side effect is anything an operation does besides returning a value: writing a file, changing a variable, printing, inserting a database row. Programs exist to cause effects, so effects are not bad. The problem is that *order, number and timing* start to matter. Run it twice and you may get two rows. Run it later and you may get a different answer. Several entries put an effect inside something that looks like a plain description: a lazy Haskell list, a LINQ query, a XAML tree. A rule falls out of that: **whoever reads the structure decides whether, and when, the effect happens.** `evaluate (length cards)` in Haskell and the final `Aggregate` in LINQ both mean "force it now".

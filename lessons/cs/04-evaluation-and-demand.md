@@ -27,6 +27,12 @@ flowchart TB
 
 The values 1 to 5 are only a sample. Haskell's call-by-need *remembers* an evaluated value, while a deferred enumerable pipeline usually recomputes it each time you enumerate. APL often evaluates a whole array, so it is closest to the eager lane. The picture compares strategies, and it is not an exact trace of any one entry.
 
+**After this chapter you can:**
+
+- Predict how much of a sequence is computed under eager, lazy and deferred evaluation when the consumer asks for only a prefix.
+- Explain why `reduce` cannot stop early, and what a short circuit or a lazy fold does instead.
+- Explain why, when a lazy list performs input and output, reading the list is what does the work.
+
 | Entry | Name | Evaluation |
 | --- | --- | --- |
 | [`apl`](../../src/apl/README.md) | APL | eager |

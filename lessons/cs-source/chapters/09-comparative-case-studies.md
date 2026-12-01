@@ -9,6 +9,12 @@ The tables are generated from the metadata at the top of each entry's README. Th
 
 {{table:roles}}
 
+**After this chapter you can:**
+
+- Compare two entries by where the program lives and what makes the next step run.
+- Trace how an entry writes a program down, reads it back and runs it.
+- Explain what the evaluation and weakest-assurance columns of the final table tell you about an entry.
+
 ## Where does the program live, and what makes the next step run?
 
 Ask these two questions of any entry, and the strange ones stop looking alike. The first says where the program and its state are kept. The second says what causes the next step to execute.

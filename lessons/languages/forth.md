@@ -4,6 +4,12 @@ Entries: [`src/forth`](../../src/forth/README.md) (one `begin ... until`) and [`
 
 For an advanced reading path with traces and experiments, see the [Forth study guide](../study-guides/languages/forth.md).
 
+**After this lesson you can:**
+
+- Trace how moving `>in` backward makes a loop in the weird entry.
+- Explain the parse position as a program counter that the program can change.
+- Predict what breaks when one token moves, and why the failure is a silent runaway loop.
+
 ## What makes Forth special
 
 Forth has almost no syntax: the interpreter reads a space-delimited word, looks it up, runs it. Words pass values on a **stack**, and every definition carries a stack comment like `( hours -- )`. The language is small enough that you can reach into the interpreter itself.

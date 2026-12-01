@@ -8,6 +8,12 @@ If a language has no variables, or if you may not use them, where can a program 
 
 None of these looks like "state" in the way that a variable does, and every one of them is. The concepts below are the places where it can hide: the call stack, the stack as a data structure, scope and binding, closures (a function plus its environment), code as data, reflection, dependency graphs, database triggers and serialization (a program or a state written down as bytes, and what it takes to read it back and run it). The first concept is state itself, and the lesson is a habit: for every program, ask *where does it live?* You will find a table of the entries' answers in [By goal](../goals.md).
 
+**After this chapter you can:**
+
+- Name where a program keeps what it remembers when it has no variables (a stack of marks, rewritten text, files on disk, regex captures).
+- Explain a closure as a function plus its environment, and predict what it still remembers after its creator returns.
+- Explain what it takes to read a serialized program or state back and run it, and why that step needs a check.
+
 ## State
 
 State is whatever a program remembers between steps. Without it, nothing could be computed. The interesting question is *where it lives*: in variables, on a stack, on the heap, in a file, in a database, in an environment variable, over the network. This book's first goal is to ask that question about every program. The answers here are surprising. State lives in the target of a `GO TO`, in one line of text, in which files exist on disk, in the captures of a regex, in the text of functions, in the input stream and in the depth of trigger recursion. See the table in [By goal](../goals.md).
