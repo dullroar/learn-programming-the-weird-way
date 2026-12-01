@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test "$(grep -c '^| SI-0[0-9][0-9] | ' plans/es-review-upstream/records/s01-verified.md)" -eq 39 && ! grep -q '| undecided |' plans/es-review-upstream/records/s01-verified.md
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "gate: 39 rows counted, no undecided row; 2026-11-30"
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:46:16Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Check each of the 39 logged source issues against the English text
 
