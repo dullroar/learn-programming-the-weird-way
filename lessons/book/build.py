@@ -6,7 +6,8 @@
     python lessons/book/build.py --check    # build HTML and verify every internal link resolves
     python lessons/book/build.py --check-links   # (network) verify every external link in the computer-science prose loads
     python lessons/book/build.py --check-diagrams  # FULL RENDER GATE: render every diagram, check each fits a printed page legibly, list orphans
-    python lessons/book/build.py --orphans       # how every concept is grounded (entries, analogies, cross-cutting, exercise); fails on none
+    python lessons/book/build.py --outline       # print the outline: part, printed chapter number (or "no number"), title, source file
+    python lessons/book/build.py --orphans      # how every concept is grounded (entries, analogies, cross-cutting, exercise); fails on none
 
 Needs pandoc (https://pandoc.org) and, for the diagrams, the pinned Mermaid CLI (`npm ci` in lessons/book/diagrams; see README.md here).
 PDF additionally needs WeasyPrint (`uv tool install weasyprint`
@@ -50,6 +51,46 @@ def slug(heading):
 def chapters():
     with open(os.path.join(HERE, "chapters.txt"), encoding="utf-8") as f:
         return [l.strip() for l in f if l.strip() and not l.startswith("#")]
+
+# The outline of the book. Pandoc's --number-sections numbers every top-level heading it meets, so the build
+# marks the headings of the unnumbered files with the class `unnumbered` and puts one unnumbered part
+# heading before the file that opens each part. The reading order is chapters.txt; this is the only other data.
+PARTS = [  # (label, title, the file that opens the part)
+    ("I", "Concepts", "cs/README.md"),
+    ("II", "Languages", "languages/README.md"),
+    ("III", "Patterns and problems", "patterns.md"),
+    ("IV", "Practice", "exercises.md"),
+]
+MAPS = ("goals.md", "cs/README.md", "languages/README.md", "patterns.md")      # index pages: never a chapter
+UNNUMBERED = frozenset(MAPS) | {"intro.md", "index.md"}                       # plus the introduction and the back index
+
+def part_titles():
+    """{file that opens a part: 'Part I: Concepts'}"""
+    return {opener: f"Part {label}: {title}" for label, title, opener in PARTS}
+
+def printed_numbers(order=None):
+    """{file: the chapter number that the printed book shows, or None for a file with no number}, from the order of chapters.txt."""
+    numbers, n = {}, 0
+    for c in (order if order is not None else chapters()):
+        if c in UNNUMBERED:
+            numbers[c] = None
+        else:
+            n += 1
+            numbers[c] = n
+    return numbers
+
+def outline():
+    """One row per file in reading order: (part title or '', printed number or None, title, source file)."""
+    order = chapters()
+    openers, numbers, part, rows = part_titles(), printed_numbers(order), "", []
+    for c in order:
+        part = "" if c == "index.md" else openers.get(c, part)     # the back index belongs to no part
+        rows.append((part, numbers[c], h1(read(c)), c))
+    return rows
+
+def print_outline():
+    for part, number, title, c in outline():
+        print(f"{part or 'front and back'} | {number if number is not None else 'no number'} | {title} | lessons/{c}")
 
 def read(rel):
     with open(os.path.join(LESSONS, rel), encoding="utf-8") as f:
@@ -205,13 +246,18 @@ def prepare_document(texts, figs, fmt, name, front=None):
     document = json.loads(parsed.stdout)
     chapter_names = iter(texts)
     chapter = None
-    blocks = []
+    blocks, opened = [], {}
     for block in document["blocks"]:
         if block["t"] == "RawBlock" and block["c"][1].strip() == CHAPTER_BOUNDARY:
             chapter = next(chapter_names, None)
             if chapter is None:
                 raise SystemExit("unexpected publication chapter boundary")
         elif chapter is not None:
+            if chapter in UNNUMBERED and block["t"] == "Header":
+                block["c"][1][1].append("unnumbered")
+            if chapter in part_titles() and not opened.get(chapter):
+                opened[chapter] = True
+                blocks.append(part_heading(part_titles()[chapter]))
             blocks.extend(rewrite_links([block], chapter, ids, ID_MAPS))
         else:
             raise SystemExit("document content appeared before the first publication chapter boundary")
@@ -226,6 +272,15 @@ def prepare_document(texts, figs, fmt, name, front=None):
     return json.dumps(document, ensure_ascii=False)
 
 ID_MAPS = {}
+
+def part_heading(title):
+    """A part title as an unnumbered top-level heading (Pandoc JSON), so it shows in the contents and in the text."""
+    inlines = []
+    for i, word in enumerate(title.split(" ")):
+        if i:
+            inlines.append({"t": "Space"})
+        inlines.append({"t": "Str", "c": word})
+    return {"t": "Header", "c": [1, [slug(title), ["unnumbered", "part"], []], inlines]}
 
 BOOK = "learn-programming-the-weird-way"
 ARTIFACTS = REPO   # --artifacts-dir DIR writes the PDF and EPUB there instead (used to test reproducibility)
@@ -388,6 +443,9 @@ def release_mode():
 
 def main():
     release_mode()
+    if "--outline" in sys.argv:
+        print_outline()
+        return
     if "--orphans" in sys.argv:
         orphans()
         return

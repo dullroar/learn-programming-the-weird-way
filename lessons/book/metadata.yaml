@@ -1,8 +1,8 @@
 ---
 # The edition number. Bump it (and add a section to VERSIONS.md) for each release; build.py checks that this file,
 # the title page and VERSIONS.md agree.
-book-version: 5
-title: "Learn Programming the Weird Way! v5"
+book-version: 6
+title: "Learn Programming the Weird Way! v6"
 subtitle: "Programs you shouldn't write. Language features you should understand."
 author:
   - Jim Lehmer

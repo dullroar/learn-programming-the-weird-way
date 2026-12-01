@@ -1,7 +1,7 @@
 ---
 # Metadata for the standalone study-guides documents. Same shape as lessons/book/metadata.yaml.
 # `companion-to` must equal the book's title: study_guides.py fails when the book's edition changes, as a reminder to review the guides.
-companion-to: "Learn Programming the Weird Way! v5"
+companion-to: "Learn Programming the Weird Way! v6"
 title: "Learn Programming the Weird Way! Study Guides"
 subtitle: "Traces, predictions and evidence for advanced readers"
 author:

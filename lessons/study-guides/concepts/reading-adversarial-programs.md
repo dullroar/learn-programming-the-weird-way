@@ -116,7 +116,7 @@ Read the weird program next to its ordinary sibling. The difference shows exactl
 | --- | --- | --- |
 | Reading an archive with `tar -xf` does not run its contents | **guaranteed** | An archive is data. Only the command attached gives it an effect. |
 | `tar-gnu`'s dispatcher passes no part of a member to a shell | **guaranteed** by design, tested | The entry's check enforces it. |
-| `XamlReader.Load` runs `ObjectDataProvider` methods during parsing | **accidentally exploited** | A documented UI language, used as an interpreter. The XAML README classifies it so. |
+| `XamlReader.Load` runs `ObjectDataProvider` methods during parsing | **guaranteed** | WPF documents this behavior. The stunt is the use: a documented UI language, used as an interpreter. |
 | GNU `awk`'s `RT` holds the text that matched `RS` | **implementation-permitted** | gawk only. mawk has none, and B13 shows what happens. |
 | `unknown` runs whatever text is in the table | **guaranteed** | Documented Tcl. Safe here only because the table is private. |
 | A script that writes to `/dev/fd/3` writes to whatever is on fd 3 | **guaranteed** | Operating-system behavior. The entry assumes its wrapper opened a pipe there. |

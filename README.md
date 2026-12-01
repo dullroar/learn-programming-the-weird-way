@@ -3,8 +3,9 @@
 > **40 challenges in 29 languages**
 <!-- Keep this line current whenever an entry is added: challenges = the folders in src/; languages = the distinct ids that entries list under `languages:` (the same languages as the book's Index of languages). `python lessons/book/build.py --check` prints both numbers and warns when this line is stale. -->
 
-A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](lessons/README.md)**, a set of lessons built on these examples. The book is numbered from v3 on (v5 adds the aims, outcomes for every chapter and lesson, and a security strand; v4 added a picture of how every program runs, and a chapter on events): see [what each version added](lessons/book/VERSIONS.md). A Spanish edition is at [aprende-a-programar-como-un-bicho-raro](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro).
+**¿Prefieres leer en español?** Este proyecto tiene una edición en español, *¡Aprende a programar como un bicho raro!* Empieza por su [README](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro#readme).
 
+A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](lessons/README.md)**, a set of lessons built on these examples. The book is numbered from v3 on (v6 adds a four-part outline with the same chapter numbers in the three documents; v5 adds the aims, outcomes for every chapter and lesson, and a security strand; v4 added a picture of how every program runs, and a chapter on events): see [what each version added](lessons/book/VERSIONS.md).
 **WEIRD** stands for **Weird Execution, Indirect Results and Data**. The W is recursive. At least the programs have a stop rule.
 
 ## Why this exists
@@ -27,7 +28,7 @@ You know you want to write beautifully wrong code. **You know you do.**
 
 ## Want to learn from it?
 
-**[Learn Programming the Weird Way!](lessons/README.md)** *Programs you shouldn't write. Language features you should understand.* Lessons by [goals](lessons/goals.md), by [computer science concept](lessons/cs/README.md), by [language](lessons/languages/README.md) (including [COBOL's `ALTER`](lessons/languages/cobol.md#alter) and [APL on the whiteboard](lessons/languages/apl.md)) and by [solution pattern](lessons/patterns.md), plus [problems overcome](lessons/problems-overcome.md), [blocking problems](lessons/blocking-problems.md) and [exercises](lessons/exercises.md) you can run in a container.
+**[Learn Programming the Weird Way!](lessons/README.md)** *Programs you shouldn't write. Language features you should understand.* Lessons by [goals](lessons/goals.md), by [computer science concept](lessons/cs/README.md), by [language](lessons/languages/README.md) (including [COBOL's `ALTER`](lessons/languages/cobol.md#alter) and [APL on the whiteboard](lessons/languages/apl.md)) and by [solution pattern](lessons/patterns.md), plus [problems overcome](lessons/problems-overcome.md), [blocking problems](lessons/blocking-problems.md) and [exercises](lessons/exercises.md) you can run in a container. The printed book has four parts: Concepts (chapters 1 to 10), Languages (chapters 11 to 25), Patterns and problems (chapters 26 and 27) and Practice (chapters 28 and 29). The introduction and the maps have no chapter number.
 
 Want a plan for a whole semester? The **[16-week curriculum](docs/curriculum.md)** ([PDF](curriculum.pdf), [EPUB](curriculum.epub)) sequences the book chapters, study guides and exercises for senior undergraduates, graduate students and self-taught programmers.
 

@@ -107,3 +107,19 @@ A review of the finished Spanish edition on 2026-11-30 gave three more lessons.
 1. **Plan an editing pass for voice.** A segment-by-segment translation is exact and still reads as a translation. Plan one editing pass for voice after the translation. End with a native reader.
 2. **Decide early what stays in the source language.** File names, data values such as category words, markers and link targets are examples. The Spanish edition changed these decisions midway. It ended with two languages for the same value.
 3. **Write deterministic checks for what a reader sees first.** Check the title page, the names of recurring headings, the links of the README, and generated blocks in the wrong language.
+
+## The paragraph that points to the other edition
+
+The English source has one paragraph in Spanish near the front of the README and of each document (book, study guides and curriculum). It starts with the words "¿Prefieres leer en español?", so a translator can find it with a search.
+
+- A translator does not translate this paragraph.
+- An edition replaces it with a paragraph in English that points to the same English document: README to README, book to book, guides to guides, curriculum to curriculum.
+- Each new edition adds its own pointer paragraph, in its own language, to the English source. It does this by a pull request.
+
+## The outline
+
+The book has four parts: Part I Concepts, Part II Languages, Part III Patterns and problems, and Part IV Practice. A part title is a heading with no number.
+
+These sections have no number: the introduction, the four index pages (the goals page and the maps of the concepts, the languages and the patterns), and the index at the back. The 10 concept chapters print as chapters 1 to 10, and the other chapters follow in order.
+
+An edition keeps the same chapter numbers as the English book. A reference such as "chapter 8" then means the same chapter in every edition.

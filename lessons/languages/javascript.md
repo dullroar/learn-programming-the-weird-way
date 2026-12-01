@@ -47,7 +47,7 @@ The [README](../../src/javascript/README.md#how-the-stunt-works) has the table o
 - **A conditional is a value.** `?:` and `&&` choose between expressions, so they can choose between *effects*.
 - **State has to live somewhere that survives an iteration.** A `let` number would be copied. An object is shared.
 - **The event loop is a second loop.** The `for` runs to the end first. The timer runs after. They do not interleave.
-- **The comma has two meanings.** In a declaration it separates declarators. In an expression it is an operator. C# lets you mix the two in an initializer. JavaScript does not.
+- **The comma has two meanings.** In a declaration it separates declarators. In an expression it is an operator. A `for` initializer is one declaration or an expression, never both, so after a `let` the comma starts the next declarator. JavaScript has the comma operator, so the initializer here wraps its steps in parentheses and an arrow function. C# has no comma operator: its initializer is a declaration or a list of statements.
 
 Tags: the `for` semantics, `?:`, `&&`, the comma operator and closures are **guaranteed** by the ECMAScript specification. `node:sqlite` is a Node.js API, outside the language standard (**implementation-permitted**).
 

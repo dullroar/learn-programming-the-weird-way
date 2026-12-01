@@ -93,7 +93,7 @@ Integer width, timestamp precision, optimizer behavior, event loops and differen
 | **GNU Make** | WSL's coarse timestamps made a rewritten state file look unchanged | One new file per pass: "missing to present" is unambiguous | Don't trust mtime for state |
 | **GNU Make / CMake** | `wt.exe` treats `;` as its own subcommand separator | Command lines contain no `;` | Know the host's separator rules |
 | **CMake** | No `{n}` quantifier, lookahead or backreference | Literal 41-`x` test; subject and pattern rebuilt from the last pass's captures | Work within the weakest regex |
-| **PCRE2** | The optimizer might skip callouts; the JIT does not support them | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; no JIT | Know what the optimizer may elide |
+| **PCRE2** | The optimizer might skip callouts | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; the interpreter, not the JIT | Know what the optimizer may elide |
 | **sed** | A timer without a clock | A catastrophic-backtracking regex calibrated to about 50 ms per frame | Performance cliffs are a resource |
 | **Lisp** | SBCL has no ISO-week function, and a hand-written one can be wrong near New Year | The calendar arithmetic was written by hand and checked against `date(1)` on 22 edge dates, then against Python's `isocalendar` on 1,139 dates | Verify an algorithm against an independent oracle |
 | **m4** | `eval` is 32-bit, so a generator's `16807 * seed` overflows silently (`2147483647*4` is `-4`) | Park-Miller with Schrage's trick keeps every intermediate value in 32 bits; checked against Python over 20,000 draws | Know the width of your integers |

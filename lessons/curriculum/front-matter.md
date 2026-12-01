@@ -5,7 +5,11 @@
 -->
 <section class="titlepage">
 <h1 class="book-title">Learn Programming the Weird Way! <span class="book-version">Curriculum</span></h1>
-<p class="book-subtitle">A 16-week course in computer science through odd languages.<br/>A companion to <em>Learn Programming the Weird Way!</em> v5 and its study guides.</p>
+<p class="book-subtitle">A 16-week course in computer science through odd languages.<br/>A companion to <em>Learn Programming the Weird Way!</em> v6 and its study guides.</p>
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 <p style="margin-top: 3em; font-size: 9pt; color: #444;">Copyright &#169; 2026 Jim Lehmer and Ken Astl. Released under the MIT License.<br/>Source: <a href="{{REPOSITORY_WEB_URL}}">{{REPOSITORY_WEB_LABEL}}</a></p>
+</section>
+
+<section class="otheredition" lang="es">
+<p><strong>¿Prefieres leer en español?</strong> Este programa del curso tiene una edición en español: <a href="https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro/blob/HEAD/programa-del-curso.pdf"><em>Programa del curso</em></a></p>
 </section>

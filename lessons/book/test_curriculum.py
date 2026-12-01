@@ -47,7 +47,7 @@ class BrokenCurriculum(unittest.TestCase):
         self.assertTrue(any("accDescr" in p for p in self.problems("accDescr:", "accDesc:")))
 
     def test_a_wrong_chapter_number_is_reported(self):
-        self.assertTrue(any("chapter 4 of the printed book" in p for p in self.problems("[Ch 4](../lessons/cs/01-", "[Ch 1](../lessons/cs/01-")))
+        self.assertTrue(any("chapter 1 of the printed book" in p for p in self.problems("[Ch 1](../lessons/cs/01-", "[Ch 4](../lessons/cs/01-")))
 
     def test_an_arrow_to_the_box_is_reported(self):
         self.assertTrue(any("arrow to or from the box" in p for p in self.problems("    S([\"Start: phase = W\"]) --> W", "    S([\"Start: phase = W\"]) --> weeks")))

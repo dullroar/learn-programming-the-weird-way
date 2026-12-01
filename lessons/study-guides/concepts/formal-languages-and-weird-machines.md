@@ -105,7 +105,7 @@ Read the second row: a PCRE2 pattern that "fails" is the program's *success*, be
 | CMake evaluates both operands of `AND` | **accidentally exploited** | Observed, and needed to log the last card. |
 | gawk's `RS` as a regular expression, with `RT` | **implementation-permitted** | gawk only. mawk silently gives zero cards (B13). |
 | A sed backtracking regex takes about 50 ms per frame | **accidentally exploited** | A performance cliff used as a clock. It varies by machine. |
-| The `XamlReader` runs `ObjectDataProvider` methods when parsing | **accidentally exploited** | A UI language used as an interpreter. |
+| The `XamlReader` runs `ObjectDataProvider` methods when parsing | **guaranteed** | WPF documents this behavior. The stunt is the use: a UI language used as an interpreter. |
 
 **Costs to state.**
 
