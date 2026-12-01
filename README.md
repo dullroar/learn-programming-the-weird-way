@@ -5,7 +5,7 @@
 
 **¿Prefieres leer en español?** Este proyecto tiene una edición en español, *¡Aprende a programar como un bicho raro!* Empieza por su [README](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro#readme).
 
-A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](lessons/README.md)**, a set of lessons built on these examples. The book is numbered from v3 on (v5 adds the aims, outcomes for every chapter and lesson, and a security strand; v4 added a picture of how every program runs, and a chapter on events): see [what each version added](lessons/book/VERSIONS.md).
+A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](lessons/README.md)**, a set of lessons built on these examples. The book is numbered from v3 on (v6 adds a four-part outline with the same chapter numbers in the three documents; v5 adds the aims, outcomes for every chapter and lesson, and a security strand; v4 added a picture of how every program runs, and a chapter on events): see [what each version added](lessons/book/VERSIONS.md).
 **WEIRD** stands for **Weird Execution, Indirect Results and Data**. The W is recursive. At least the programs have a stop rule.
 
 ## Why this exists
