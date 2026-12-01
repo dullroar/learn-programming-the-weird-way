@@ -12,9 +12,9 @@ touches:
 lane: none
 gate: test -s plans/es-review-upstream/records/s03-fix-concepts.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "gate command passed (test -s record; build.py --check; git diff --check), 2026-11-30"
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:49:27Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the confirmed source issues in the concept chapters
 
