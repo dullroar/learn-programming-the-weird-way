@@ -1,6 +1,6 @@
 ---
 id: k01-untrack-pyc
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - lessons/book/__pycache__/**
@@ -12,7 +12,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate (no tracked .pyc; __pycache__ in .gitignore; build.py --check; git diff --check) passed 2026-11-30; tree clean after build"
 ---
 # Stop tracking the compiled Python file
 
