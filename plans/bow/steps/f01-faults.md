@@ -1,6 +1,6 @@
 ---
 id: f01-faults
-status: pending
+status: done
 depends_on: [v01-verify-two-claims]
 touches:
   - lessons/**
@@ -16,9 +16,9 @@ touches:
 lane: none
 gate: test -s plans/bow/records/f01-faults.md && test "$(grep -c '^| SI-04[0-8] | ' plans/bow/records/f01-faults.md)" -eq 8 && grep -q 'five dimensions' docs/curriculum.md && ! grep -q 'four dimensions marked L' docs/curriculum.md && ! grep -rq 'three substances\|Three different substances' lessons/study-guides lessons/cs-source && python3 lessons/book/build.py --check && ( for t in lessons/book/test_cs.py lessons/book/test_curriculum.py lessons/book/test_diagrams.py lessons/book/test_document_links.py lessons/book/test_editorial.py lessons/book/test_repo_identity.py lessons/book/test_repo_links.py lessons/book/test_study_guides.py; do python3 $t > /dev/null 2>&1 || { echo "FAIL $t"; exit 1; }; done ) && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T18:33:55Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Correct the rubric arithmetic and the seven faults
 

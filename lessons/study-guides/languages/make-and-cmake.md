@@ -185,7 +185,7 @@ The "ordinary" version of each is the program the authors threw away or wrote fi
 
 | Behavior | Label | Why |
 | --- | --- | --- |
-| Make re-executes itself after it remakes an included makefile, and `MAKE_RESTARTS` counts the restarts | **implementation-permitted** | Documented GNU Make behavior (see "Remaking Makefiles" in the GNU Make manual, linked below). It is a GNU feature, not POSIX. |
+| Make re-executes itself after it remakes an included makefile, and `MAKE_RESTARTS` counts the restarts | **guaranteed** | Documented GNU Make behavior (see "How Makefiles Are Remade" in the GNU Make manual, linked below). The stunt is the use of the restart as a loop. It is a GNU feature, not POSIX. |
 | Using that restart, triggered by a file the rule creates, as a loop | **accidentally exploited** | This is the book's own example of the label. The feature exists to keep generated makefiles current. Nobody promised it for counting cards. |
 | A recipe that expands to nothing does not count as remaking the file | **accidentally exploited** | The loop needs it, and it is observed rather than promised. Verified in exercise B4: delete `@:` and the restart never happens. |
 | A file going from missing to present is an unambiguous change; a rewritten file may look unchanged on a filesystem with coarse timestamps | **implementation-permitted** | The README records that its first design rewrote one state file and restarted only once, on WSL. One file per pass avoids the problem. |

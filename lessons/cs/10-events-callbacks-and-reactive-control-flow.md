@@ -90,7 +90,7 @@ A program of listeners is a [Transition systems and state machines](02-what-coun
 
 **Does it end?** A chain of events that never stops is a loop that nobody can see. The program must have one listener that does *not* announce the next step, and it must tidy up: roll back what was not committed, close the database, remove the listeners and stop the timers. In [`javascript-events`](../../src/javascript-events/README.md) that is `finished` (or `failed`), and then `done` removes everything.
 
-A listener cannot pause in the middle and be resumed, so a chain of listeners is not a [Coroutines](03-control-flow-and-continuations.md#coroutines). Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a [Closures and lexical environments](06-state-beyond-variables.md#closures-and-lexical-environments) used as a callback: it keeps variables, but not a *place* to resume.
+A listener cannot pause in the middle and be resumed, so a chain of listeners is not a coroutine (see [Coroutines](03-control-flow-and-continuations.md#coroutines)). Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a closure (see [Closures and lexical environments](06-state-beyond-variables.md#closures-and-lexical-environments)) used as a callback: it keeps variables, but not a *place* to resume.
 
 ## Backpressure, and when events are the wrong tool
 

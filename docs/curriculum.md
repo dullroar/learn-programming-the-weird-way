@@ -97,7 +97,7 @@ The links go to the book chapters, the study guides and the exercises. This curr
 | Week | Question | Read | Do |
 | --- | --- | --- | --- |
 | | **W: Weird** | | |
-| 1 | What can a program cause before I run it? | [Ch 4](../lessons/cs/01-reading-an-adversarial-program.md), **[guide](../lessons/study-guides/concepts/reading-adversarial-programs.md)** | [A1](../lessons/exercises.md#a1-read-the-rows-verified), [F2](../lessons/exercises.md#f2-trojan-source-hide-a-character-then-find-it-verified) |
+| 1 | What can a program cause before I run it? | [Ch 4](../lessons/cs/01-reading-an-adversarial-program.md), **[guide Reading adversarial programs](../lessons/study-guides/concepts/reading-adversarial-programs.md)** | [A1](../lessons/exercises.md#a1-read-the-rows-verified), [F2](../lessons/exercises.md#f2-trojan-source-hide-a-character-then-find-it-verified) |
 | 2 | What counts as a machine? COBOL: a jump is the loop. | [Ch 5](../lessons/cs/02-what-counts-as-a-machine.md), **[COBOL guide](../lessons/study-guides/languages/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predict-then-break-alter-verified) |
 | | **E: Execution** | | |
 | 3 | Where is the program counter? Forth: the parse position. | [Ch 6](../lessons/cs/03-control-flow-and-continuations.md), **[Forth guide](../lessons/study-guides/languages/forth.md)** | [B3](../lessons/exercises.md#b3-forth-move-the-anchor-verified) |
@@ -195,7 +195,7 @@ Score every dimension from 0 to 2: 0 is absent, 1 is partial and 2 is complete. 
 | Tradeoffs | The write-up says what the design costs and when to avoid it. It compares by more than line count. | C |
 | Safety | The source was read first. Every run was in the sandbox, on DEMO ONLY data. | L, C, P |
 
-The prediction log uses the four dimensions marked L, 2 points each, so one entry is worth 8 points. The capstone uses all seven. The peer review is scored on the reviewer's report, using the dimensions marked P. The report also names one thing the classmate's program can cause that the author did not state.
+The prediction log uses the five dimensions marked L, 2 points each, so one entry is worth 10 points. The capstone uses all seven. The peer review is scored on the reviewer's report, using the dimensions marked P. The report also names one thing the classmate's program can cause that the author did not state.
 
 Self-taught readers can keep the same order and drop the weights. Replace the peer review with a post to a friend or a forum. Ask them to find what your program can cause.
 

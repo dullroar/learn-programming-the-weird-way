@@ -214,7 +214,7 @@ The ports show that the "bodiless loop" is a *shape*, not a C# feature. What car
 | Tuple elements evaluate left to right | **guaranteed** | C# language rule. It is why `SaveChanges()` runs after the entities are tracked. |
 | `&&` short-circuits | **guaranteed** | C# language rule. It is why the category enumerator advances once per card. |
 | `IQueryable` operators translate to SQL until `AsEnumerable()`, then run in memory | **implementation-permitted** | Provider behavior: what EF Core can translate is its own business, and a boundary in the wrong place changes where work runs. |
-| `XamlReader.Load` runs `ObjectDataProvider` methods at parse time | **accidentally exploited** | The XAML README classifies it so. WPF documents a declarative UI. Running a program is a side effect of how the parser constructs objects. |
+| `XamlReader.Load` runs `ObjectDataProvider` methods at parse time | **guaranteed** | WPF documents that `ObjectDataProvider` calls the named method when the XAML loads. The stunt is the use: the documentation does not show it as a program. |
 | `Refresh` reruns a provider, and an `x:Array` stops the parser unwrapping the call | **accidentally exploited** | Observed behavior the entry relies on. |
 | A `for` initializer takes one declaration, so state goes in one anonymous object | **guaranteed** | A C# grammar rule. |
 | `Random.Shared` is safe to use from several threads | **guaranteed** | Documented. |
