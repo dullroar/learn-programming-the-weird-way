@@ -1,6 +1,6 @@
 ---
 id: k01-untrack-pyc
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - lessons/book/__pycache__/**
@@ -10,9 +10,9 @@ lane: none
 gate: test -z "$(git ls-files '*.pyc')" && grep -q '__pycache__' .gitignore && python3 lessons/book/build.py --check && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:43:51Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Stop tracking the compiled Python file
 
