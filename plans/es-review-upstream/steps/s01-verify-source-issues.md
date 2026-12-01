@@ -1,6 +1,6 @@
 ---
 id: s01-verify-source-issues
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - plans/es-review-upstream/records/s01-verified.md
@@ -10,7 +10,7 @@ gate: test "$(grep -c '^| SI-0[0-9][0-9] | ' plans/es-review-upstream/records/s0
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate: 39 rows counted, no undecided row; 2026-11-30"
 ---
 # Check each of the 39 logged source issues against the English text
 
