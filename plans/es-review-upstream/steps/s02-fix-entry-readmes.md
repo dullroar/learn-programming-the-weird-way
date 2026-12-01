@@ -1,6 +1,6 @@
 ---
 id: s02-fix-entry-readmes
-status: pending
+status: done
 depends_on: [s01-verify-source-issues]
 touches:
   - src/*/README.md
@@ -11,9 +11,9 @@ touches:
 lane: none
 gate: test -s plans/es-review-upstream/records/s02-fix-entry-readmes.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:48:14Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the confirmed source issues in the entry READMEs
 

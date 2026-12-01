@@ -123,7 +123,7 @@ Only the top can be reached. A push adds on top and a pop removes from the top, 
 
 | Entry | Language | How it relates | What it teaches |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demonstrates | That a stack language needs one `begin ... until` and a pipe to be a whole program. |
+| [`forth`](../../src/forth/README.md) | Forth | demonstrates | That this Forth program needs one `begin ... until` and a pipe to be a whole program. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demonstrates | That the text interpreter's parse position is a program counter, if you let it be, and that the data stack can be a program's only memory. |
 | [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demonstrates | That a regex can use a stack to count. |
 
