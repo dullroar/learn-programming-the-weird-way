@@ -21,6 +21,12 @@ The picture shows the four parts without naming any hardware: the state and how 
 
 The first goal of this book is exactly that habit: *name the machine hiding inside the language*. A stack machine, a register machine and a rewriting system can all compute the same things, but they keep their memory in different places. The concepts here are the vocabulary for that: transition systems, operational semantics (state, and one step at a time), Turing machines, Markov algorithms and Turing completeness. One more question goes with them: which part of a design *computes*, and which part only decides what runs next ([Computation versus orchestration](02-what-counts-as-a-machine.md#computation-versus-orchestration))? The chapter "State beyond variables" then returns to the question that matters most for this repository: where does the state live?
 
+**After this chapter you can:**
+
+- Name the state, the allowed step, the representation and the invariant of the machine hiding in a notation such as a regex engine, a Make dependency graph or an editor buffer.
+- Explain why Turing completeness does not need a processor, machine instructions or explicit input and output.
+- Classify a part of a design as computation or as orchestration ([Computation versus orchestration](02-what-counts-as-a-machine.md#computation-versus-orchestration)).
+
 ## Models of computation
 
 A model of computation is a precise description of what "computing" means: what one step is, and what memory exists. It exists because you cannot prove anything about "a computer" in general. You need rules small enough to reason about. Then you can ask: what can this model compute, and how fast? Famous models are the Turing machine, the lambda calculus, register machines and string-rewriting systems. This chapter uses a simple habit: **name the machine**. When a regex engine, a build tool or a markup file starts to compute, ask what kind of machine it has become.

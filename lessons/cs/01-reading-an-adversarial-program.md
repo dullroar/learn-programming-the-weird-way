@@ -8,6 +8,12 @@ The programs in this book are *adversarial* on purpose. They do things that code
 
 This chapter is the reader's safety model. It has two habits. First, **read the weird program next to its ordinary sibling**: [`cobol`](../../src/cobol/README.md) beside [`cobol-weird`](../../src/cobol-weird/README.md), [`haskell`](../../src/haskell/README.md) beside [`haskell-weird`](../../src/haskell-weird/README.md). The difference shows you exactly what the stunt costs. Second, **ask what kind of promise stands behind each trick**: guaranteed, implementation-permitted or accidentally exploited (see the [intro](../intro.md#three-kinds-of-knowledge)). The topics below are the security and review ideas that make those habits work. They include one that the tar entries bring out: authority comes from the command that runs a program, not from the data it reads ([Capability and authority](01-reading-an-adversarial-program.md#capability-and-authority)).
 
+**After this chapter you can:**
+
+- Explain why an untrusted program is safe to study only inside the sandbox, and name the review habit that you apply before you run it.
+- Compare a weird entry with its ordinary sibling and state what the stunt costs.
+- Classify a trick as guaranteed, implementation-permitted or accidentally exploited, and explain why authority comes from the command that runs a program and not from the data it reads.
+
 ## Threat model
 
 A threat model answers four plain questions. What are we protecting? Who might attack it? How could they do it? What will we do about that? It exists because nobody can defend against "everything". You defend against a list, and the list is the threat model. Teams use it to decide where to spend review time and which protections to add. This repository turns the usual question around. The code is the thing we do *not* trust (a pull request from a stranger), and the thing we protect is the reviewer's machine. That is why [`CONTRIBUTING.md`](../../CONTRIBUTING.md) asks for a check script that runs on a throwaway system with no network.

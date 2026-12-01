@@ -6,6 +6,12 @@ For an advanced reading path with traces and experiments, see the [COBOL study g
 
 COBOL (1959) was built for records, totals and reports, and it shows. What makes it special is that it moves rules and shapes *out of the procedure and into the data description*. What makes it a rich field for quirks is that it is old enough to have a feature, `ALTER`, that the standard has since deleted.
 
+**After this lesson you can:**
+
+- Trace where a `GO TO` goes at run time after `ALTER` has changed its target.
+- Explain control that is stored in the program text as a continuation in disguise.
+- Explain why `ALTER` was removed: you cannot understand a paragraph by reading it, and debuggers show variables, not jump targets.
+
 ## What makes COBOL special
 
 | Feature | Where | What it teaches |

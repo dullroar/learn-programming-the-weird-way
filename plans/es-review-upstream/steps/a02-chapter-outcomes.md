@@ -1,6 +1,6 @@
 ---
 id: a02-chapter-outcomes
-status: pending
+status: done
 depends_on: [a01-intro-thesis-and-map]
 touches:
   - lessons/cs-source/chapters/**
@@ -15,7 +15,7 @@ gate: test "$(grep -l 'After this chapter you can' lessons/cs-source/chapters/*.
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command (10 chapters, 15 lessons, build.py --check, git diff --check): pass, 2026-11-30"
 ---
 # Give each concept chapter and each language lesson three outcomes
 

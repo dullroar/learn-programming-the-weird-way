@@ -138,6 +138,12 @@ The order of the document is the order of the program. [`xaml`](../../src/xaml/R
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | A tape reader (tar) feeding a five-word interpreter | The archive's members, which are the program, plus one SQLite row that says whether the run has halted or faulted | eager | implementation-permitted |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | An object-graph constructor that runs methods as it parses | Document order, plus "carrier" arrays | declarative | accidentally exploited |
 
+**After this chapter you can:**
+
+- Compare two entries by where the program lives and what makes the next step run.
+- Trace how an entry writes a program down, reads it back and runs it.
+- Explain what the evaluation and weakest-assurance columns of the final table tell you about an entry.
+
 ## Where does the program live, and what makes the next step run?
 
 Ask these two questions of any entry, and the strange ones stop looking alike. The first says where the program and its state are kept. The second says what causes the next step to execute.

@@ -4,6 +4,12 @@ Entries: [`src/ed-weird`](../../src/ed-weird/README.md) (the buffer is the machi
 
 For an advanced reading path with traces and experiments, see the [ed and Ex study guide](../study-guides/languages/ed-and-ex.md).
 
+**After this lesson you can:**
+
+- Trace an ed or Ex script as a series of rewrites of the buffer.
+- Explain how lines of text and marks serve as state, such as a unary counter.
+- Explain why a register that runs data is `eval`, and why the script depends on the exact positions of lines.
+
 ## What makes ed special
 
 | Feature | What it teaches |

@@ -8,6 +8,12 @@ Every abstraction hides something, and sooner or later the hidden thing shows. T
 
 These ideas explain the three tags used in every lesson. **Guaranteed** means the specification promises it. **Implementation-permitted** means one implementation allows it. **Accidentally exploited** means it works, and nobody promised it. The concepts below give you the vocabulary for each: leaky abstractions, undefined and unspecified behavior, portability, optimizers, Hyrum's law, time complexity, ReDoS and reproducibility (writing down every input so that the same sources give the same result).
 
+**After this chapter you can:**
+
+- Classify a behavior as guaranteed, implementation-permitted or accidentally exploited, and name the evidence for your answer.
+- Explain why a regex that is fast on every test can take a year on one bad input, and why that input is a denial-of-service risk (ReDoS).
+- Explain Hyrum's law, and why an optimizer may remove code that the language says nobody can see.
+
 ## Leaky abstractions
 
 An abstraction hides details so that you can think at a higher level. A *leaky* abstraction lets the hidden details show through when something goes wrong, or when speed matters. Joel Spolsky named the "Law of Leaky Abstractions" in 2002: every non-trivial abstraction leaks, at least a little. This book is a collection of leaks, found on purpose. "Matching text" leaks its backtracking cost. A build tool's "dependency" leaks file timestamps. LINQ's "query" leaks the limits of its SQL provider. You do not need to give up the abstraction. You need to know one layer below it.

@@ -8,6 +8,12 @@ Every entry in this book answers one question: **who chooses what runs next?** I
 
 That sounds like a window with buttons, but it is a general way to build control flow, and this book has it in small, honest forms. [`javascript-events`](../../src/javascript-events/README.md) is built from nothing else: ten listeners on one emitter, and no loop statement. The other chapters show how code is chosen by a counter, a demand or a rewrite. This one shows what changes when a *notification* does the choosing.
 
+**After this chapter you can:**
+
+- Name who chooses what runs next in a loop, in a lazy pipeline and in an event-driven version of the same job.
+- Predict the order in which callbacks run in a trace of an emitter, including a callback that emits again.
+- Explain when the lack of backpressure makes events the wrong tool.
+
 ## Who chooses what runs next?
 
 Three answers appear in the entries for the same job (draw cards until the total passes 40):

@@ -8,6 +8,12 @@ A regular expression looks like a pattern. These entries treat it as a **program
 
 This survey compares five engines. The Perl example works through the mechanism in detail and combines the explanation with the exercise.
 
+**After this lesson you can:**
+
+- Name the feature that makes each of the five engines a computer (code blocks, callouts, exit codes, balancing groups, sed's rewriting).
+- Explain why the match "lies": backtracking undoes `local` state, but it does not undo input and output.
+- Explain why a pattern that runs code must never come from a stranger, and why catastrophic backtracking is the production risk (ReDoS).
+
 ## What makes each engine special
 
 | Engine | Program is... | The special thing | Where |

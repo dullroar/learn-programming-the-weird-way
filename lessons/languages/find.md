@@ -2,6 +2,12 @@
 
 Entries: [`src/find-posix`](../../src/find-posix/README.md) (portable) and [`src/find-gnu`](../../src/find-gnu/README.md) (every GNU extra). `find` is a file search tool. Here it is asked to run a program, and the only thing it is allowed to be is a file search tool: one command, four primaries, no variables.
 
+**After this lesson you can:**
+
+- Trace how a tree walk that digs its own tree acts as a loop.
+- Explain a directory tree as a store of state, with the depth of a path as a counter.
+- Name the cost: a path more than a hundred names deep, a `*` that crosses `/` and a walk that changes what it walks.
+
 ## What makes find special
 
 A `find` command is an **expression**. It is evaluated once for every file in a tree, left to right, and it stops early, like `&&` and `||` do. Tests (`-name`, `-path`) return true or false. Actions (`-exec`, `-print`) do something and also return true or false. That is all find has: booleans, patterns, side effects and a walk.

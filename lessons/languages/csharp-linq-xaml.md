@@ -8,6 +8,12 @@ C# is the *canonical* language of the repo: the challenge began as a 2008 classr
 
 This survey covers the original C# entry, the LINQ and XAML variants and the one-statement ports. The examples use the lesson steps that fit each mechanism.
 
+**After this lesson you can:**
+
+- Predict when a deferred LINQ query runs, and what happens to its side effects when you enumerate it twice.
+- Explain how a markup file and its parser can run methods, so that the order of the elements is the order of the steps.
+- Name the cost: a `DbContext` that is not thread-safe, a single UI thread and hidden mutation inside `Aggregate`.
+
 ## The original: ModernChallenge1
 
 ### Behold the monstrosity

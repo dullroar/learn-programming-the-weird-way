@@ -19,3 +19,9 @@ flowchart TB
 The picture shows the four parts without naming any hardware: the state and how it is represented, one allowed step and the invariant that holds before and after it. A regex engine's capture stack, a Make dependency graph and an editor buffer all fit this template. The template does not require finite states, explicit input and output or machine instructions.
 
 The first goal of this book is exactly that habit: *name the machine hiding inside the language*. A stack machine, a register machine and a rewriting system can all compute the same things, but they keep their memory in different places. The concepts here are the vocabulary for that: transition systems, operational semantics (state, and one step at a time), Turing machines, Markov algorithms and Turing completeness. One more question goes with them: which part of a design *computes*, and which part only decides what runs next ([[computation-versus-orchestration]])? The chapter "State beyond variables" then returns to the question that matters most for this repository: where does the state live?
+
+**After this chapter you can:**
+
+- Name the state, the allowed step, the representation and the invariant of the machine hiding in a notation such as a regex engine, a Make dependency graph or an editor buffer.
+- Explain why Turing completeness does not need a processor, machine instructions or explicit input and output.
+- Classify a part of a design as computation or as orchestration ([[computation-versus-orchestration]]).
