@@ -4,6 +4,12 @@ Entries: [`src/forth`](../../src/forth/README.md) (one `begin ... until`) and [`
 
 For an advanced reading path with traces and experiments, see the [Forth study guide](../study-guides/languages/forth.md).
 
+**After this lesson you can:**
+
+- Trace how moving `>in` backward makes a loop in the weird entry.
+- Explain the parse position as a program counter that the program can change.
+- Predict what breaks when one token moves, and why the failure is a silent runaway loop.
+
 ## What makes Forth special
 
 Forth has almost no syntax: the interpreter reads a space-delimited word, looks it up, runs it. Words pass values on a **stack**, and every definition carries a stack comment like `( hours -- )`. The language is small enough that you can reach into the interpreter itself.
@@ -87,7 +93,7 @@ From [`forth`](../../src/forth/README.md) ([source section](../../src/forth/READ
 ```mermaid
 flowchart TD
     accTitle: forth: one begin until loop over a word called card
-    accDescr: A flowchart. The word main sets up, which opens a pipe to sqlite3, and writes the schema. The word run is a begin until loop. Each pass runs card, which draws hours, adds them to the total variable, bumps the card count, prints the row, and sends the INSERT through the pipe. Then over-40 leaves a flag on the stack, and until consumes it. If the flag is false, the loop repeats. If it is true, run ends, and main commits, closes the pipe and reports.
+    accDescr: A flowchart. The word main sets up, which opens a pipe to sqlite3, and writes the schema. The word run is a begin until loop. Each pass runs card, which draws hours, adds them to the total variable, bumps the card count, prints the row, and sends the INSERT through the pipe. Then over-40? leaves a flag on the stack, and until consumes it. If the flag is false, the loop repeats. If it is true, run ends, and main commits, closes the pipe and reports.
     A["main: open the pipe to sqlite3, write the schema"] --> B["run: begin"]
     B --> C["card: draw hours, add to total, bump cards"]
     C --> D["Print the row; send the INSERT through the pipe"]
@@ -96,7 +102,7 @@ flowchart TD
     E -->|true| F["main: commit, close the pipe, report"]
 ```
 
-**What this shows:** Forth has one ordinary loop, `begin ... until`. The loop body runs `card`, and then `over-40?` leaves a flag on the stack for `until` to take. The state lives in two variables, `total` and `cards`, and the data stack carries values between words.
+**What this shows:** This Forth program has one ordinary loop, `begin ... until`. The loop body runs `card`, and then `over-40?` leaves a flag on the stack for `until` to take. The state lives in two variables, `total` and `cards`, and the data stack carries values between words.
 
 **Why this mechanism matters:** the stop rule is a flag, not a condition in the loop's header. The flag is computed after the card, so the crossing card is kept. The weird sibling [`forth-weird`](../../src/forth-weird/README.md) has no `begin` and no `until`.
 

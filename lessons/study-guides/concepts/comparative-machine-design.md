@@ -193,7 +193,7 @@ The README `assurance` key summarizes the weakest dependency the mechanism needs
 | Claim | Label | Why |
 | --- | --- | --- |
 | In `tcl-weird`, a total of 40 admits a next insert | **guaranteed** by the integer comparison in the trigger | The trigger tests `NEW.running_total <= 40`. The trigger chain and its transaction have their own prerequisites. |
-| Three entries share the stop-rule label "accidentally exploited" because of a specific observed behavior (Make's remake, CMake's `AND`, ed's silent `s`) | **accidentally exploited** | Each is observed, not promised. |
+| Three entries share the stop-rule label "accidentally exploited" because of a specific observed behavior (Make's use of the remake as a loop, CMake's `AND`, ed's silent `s`) | **accidentally exploited** | Each is observed, not promised. The GNU Make manual documents the remake itself. The use of it as a loop is the accident. |
 | The number of names or slots bounds the number of cards | **guaranteed** by construction, tested | A bound of five is exactly the worst case. With four names (before the fix, and still in `xaml`) it contradicted the shared challenge at exactly 40. |
 | .NET balancing groups subtract captures from a named group | **guaranteed** within the documented .NET regex engine | The successful match is the return channel. An engine that lacks balancing groups cannot run this pattern. |
 

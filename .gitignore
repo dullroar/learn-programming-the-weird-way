@@ -23,3 +23,7 @@ src/xaml/data/
 
 # Book diagram renderer (Mermaid CLI, installed by `npm ci` in lessons/book/diagrams); rendered figures live in lessons/book/out/
 lessons/book/diagrams/node_modules/
+
+# Compiled Python files
+__pycache__/
+*.pyc

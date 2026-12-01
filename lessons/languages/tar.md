@@ -4,6 +4,12 @@ Entries: [`src/tar-gnu`](../../src/tar-gnu/README.md) (the archive is a program)
 
 For an advanced reading path with traces and experiments, see the [tar study guide](../study-guides/languages/tar.md).
 
+**After this lesson you can:**
+
+- Explain how the order of records in a tar archive can be a program or a clock.
+- Explain why an archive that runs is a program that arrived as data.
+- Name the risk: a careless dispatcher that runs `--to-command` on an archive from a stranger is a remote command runner.
+
 ## What makes tar special
 
 | Feature | What it teaches |

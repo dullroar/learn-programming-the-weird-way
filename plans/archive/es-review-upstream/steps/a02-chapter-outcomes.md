@@ -1,6 +1,6 @@
 ---
 id: a02-chapter-outcomes
-status: pending
+status: done
 depends_on: [a01-intro-thesis-and-map]
 touches:
   - lessons/cs-source/chapters/**
@@ -13,9 +13,9 @@ touches:
 lane: none
 gate: test "$(grep -l 'After this chapter you can' lessons/cs-source/chapters/*.md | wc -l)" -eq 10 && test "$(grep -l 'After this lesson you can' lessons/languages/*.md | wc -l)" -ge 15 && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:54:56Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Give each concept chapter and each language lesson three outcomes
 

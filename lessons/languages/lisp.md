@@ -4,6 +4,12 @@ Entries: [`src/lisp`](../../src/lisp/README.md) (one `LOOP` form) and [`src/lisp
 
 For an advanced reading path with traces and experiments, see the [Common Lisp study guide](../study-guides/languages/common-lisp.md).
 
+**After this lesson you can:**
+
+- Trace which methods run for one call, with the class precedence list as the loop and `OR` as the stop rule.
+- Explain method combination as control flow that the order of class definitions decides.
+- Name the cost: control flow that nothing near the call shows, and a limit that is part of the class design.
+
 ## What makes Common Lisp special
 
 Common Lisp is the language where almost every mechanism the language *uses* is also a mechanism you can *reach*: the reader that turns text into data, the macro expander, the object system's dispatch, the condition system. The idiomatic entry uses very little of that. The weird one uses the object system as a control-flow construct.
@@ -78,7 +84,7 @@ See [exercises](../exercises.md#b10-lisp-swap-the-method-combination-verified).
 ## Quirks
 
 - **`LOOP` clause order matters.** Move `until` above `collect` and the crossing card is dropped. This is the same trap as Haskell's `takeWhile` ([why `span`](haskell.md)).
-- **Definitions must run in order.** A class must exist before another can inherit from it, so `defcard` goes tail first. Implementations differ on whether a forward reference is a warning.
+- **Definitions run in order.** This program defines `defcard` tail first so that each superclass is already defined. CLOS allows a forward reference, but implementations differ on whether it is a warning.
 - **`sql-quote` does not escape.** Every value is a number or one of four fixed words; do not reuse it for anything else.
 - **No formatter exists** for Common Lisp; layout follows Emacs `lisp-mode` indentation by hand.
 

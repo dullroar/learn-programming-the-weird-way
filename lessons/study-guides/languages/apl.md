@@ -51,7 +51,7 @@ APL expresses the boundary in one comparison, `40≥`, "is the total at most 40?
 
 **Where state lives.** In `apl`, in arrays: `Drawn`, `Hours`, `Totals`, `Kinds`. All five values are drawn at once, so the state is *the whole vector*. In `apl-weird`, in the **source text** of each function. Lines 1 to 4 of every card are four "gene" lines: `N←` (card number), `C←` (category), `H←` (hours) and `T←` (running total). Each child gets new gene lines.
 
-**What advances the next step.** In `apl`, nothing advances: each primitive runs once over its argument. In `apl-weird`, a card builds the next card's text with `⎕FX` and runs it with `⍎`.
+**What advances the next step.** In `apl`, nothing advances: each primitive runs once over its argument. In `apl-weird`, a card builds the next card's text, defines it with `⎕FX` and runs it with `⍎`.
 
 **What stops it.** In `apl`, `+/40≥+\Drawn` counts the leading cards whose running total is at most 40. Because running totals only grow, "still at most 40" is true for a prefix and false for the remaining cards, so the count *is* the position of the boundary. In `apl-weird`, `Alive←40≥T` is 1 or 0. `Alive/` compresses the child's source: a scalar 0 keeps no lines, so `⎕FX` defines nothing, and the same `Alive/` empties the call so `⍎` runs an empty string.
 
@@ -191,7 +191,7 @@ The honest summary: the first program wastes data to avoid a decision, and the s
 ## Connections across the repository
 
 - **Code as data in other languages.** [Tcl](tcl.md) stores program text in a database row and defines it when needed. [Common Lisp](common-lisp.md) can build and run forms. [COBOL](cobol.md) patches a jump instead of text.
-- **Eager versus lazy.** `apl` computes five values and discards two. [Haskell](haskell.md) reads only as much of an infinite list as it needs. The deferred LINQ pipelines in [C#, LINQ, XAML and ports](csharp-linq-xaml-and-ports.md) wait for enumeration. The separate C# `for` header enumerates eagerly with `Sum()` each time it tests the condition. The concept guide [Evaluation, demand and laziness](../concepts/evaluation-demand-and-laziness.md) sets these three side by side.
+- **Eager versus lazy.** `apl` computes up to five values in each run; the run shown discards two. [Haskell](haskell.md) reads only as much of an infinite list as it needs. The deferred LINQ pipelines in [C#, LINQ, XAML and ports](csharp-linq-xaml-and-ports.md) wait for enumeration. The separate C# `for` header enumerates eagerly with `Sum()` each time it tests the condition. The concept guide [Evaluation, demand and laziness](../concepts/evaluation-demand-and-laziness.md) sets these three side by side.
 - **State outside variables.** `apl-weird` keeps its state in source lines, as [Make](make-and-cmake.md) keeps it in files and [Forth](forth.md) in a parse position. See [State and control beyond variables](../concepts/state-and-control-beyond-variables.md).
 - **Reproducibility of "random".** The APL entries reseed from the clock; the sed entry in [Regex engines and sed](regex-engines-and-sed.md) uses a seeded shift register and gives the same cards for the same seed.
 - **In the book.** [APL](../../languages/apl.md), [Array programming](../../cs/04-evaluation-and-demand.md#array-programming), [Eager evaluation](../../cs/04-evaluation-and-demand.md#eager-evaluation) and [Homoiconicity: code as data](../../cs/06-state-beyond-variables.md#homoiconicity-code-as-data).

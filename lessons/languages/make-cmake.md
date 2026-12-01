@@ -4,6 +4,12 @@ Entries: [`src/make-gnu`](../../src/make-gnu/README.md) and [`src/cmake`](../../
 
 For an advanced reading path with traces and experiments, see the [Make and CMake study guide](../study-guides/languages/make-and-cmake.md).
 
+**After this lesson you can:**
+
+- Trace how Make restarts when a makefile is remade, and how the files that exist hold the state.
+- Explain a build graph and a CMake string test as a computer, and say why "missing to present" is a safer signal than "modified".
+- Name the cost: files left behind by a crashed run, timestamp granularity and the limits of CMake's regex.
+
 ## GNU Make
 
 ### Behold the monstrosity

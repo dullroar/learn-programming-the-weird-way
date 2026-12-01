@@ -4,6 +4,12 @@ Entries: [`src/tcl`](../../src/tcl/README.md) (a `while` loop, dicts, an optiona
 
 For an advanced reading path with traces and experiments, see the [Tcl study guide](../study-guides/languages/tcl.md).
 
+**After this lesson you can:**
+
+- Trace how `unknown` fetches a missing command from SQLite, and why every command in Tcl is a string.
+- Explain a database table as the place where a program lives.
+- Name the cost: a program that is not in version control, a global `unknown` that anyone who can write the table controls and triggers that stack traces hide.
+
 ## What makes Tcl special
 
 Tcl's rule is "everything is a command, and every command receives its arguments as strings". There is no keyword for `while`, `proc` or `if`: they are commands, and `{...}` is just a way to hand a command an unevaluated string. That makes the language tiny, and makes two features cheap that most languages treat as exotic: **rewriting how unknown commands are resolved** and **running a string as code in another scope**.
@@ -134,14 +140,14 @@ sequenceDiagram
     participant U as unknown handler
     participant T as tcl_code table
     H->>D: INSERT the first card
-    loop each INSERT fires the trigger, while the total is 40 or less
+    loop each INSERT fires the trigger
         D->>H: SQL function tcl calls the Tcl command born
         H->>U: born does not exist yet, so Tcl calls unknown
         U->>T: look up the proc's params and body
         T-->>U: the text of the proc
         U->>H: define the proc, retry the call
         H-->>D: the row is printed
-        D->>D: INSERT the next card: the trigger fires again
+        D->>D: draw and INSERT the next card, only while the total is 40 or less
     end
     D-->>H: total is over 40, no insert: the trigger chain ends
     H->>H: print the summary

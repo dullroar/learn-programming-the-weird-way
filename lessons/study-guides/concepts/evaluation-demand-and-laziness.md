@@ -122,15 +122,15 @@ The three non-eager strategies fail differently. A lazy value *remembers*, so a 
 | Behavior | Label | Why |
 | --- | --- | --- |
 | `span` and `take` read only as much of a list as they must | **guaranteed** | Haskell's non-strict semantics. |
-| A lazy value is forced at most once | **guaranteed** (sharing) | The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. |
+| A lazy value is forced at most once | **implementation-permitted** (sharing) | The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. |
 | `unsafeInterleaveIO` defers its action until the result is demanded | **guaranteed** | Documented, and "unsafe" because of what it does not promise. |
 | Where that effect lands relative to unrelated effects | **implementation-permitted** | The program is correct because of data dependence. |
 | The LINQ-to-Objects `Select` in B7 defers its projection and another enumeration does the work again | **guaranteed** for the pipeline shown | B7 runs the effect zero times at construction, three times per full enumeration. Terminal `Sum()` immediately enumerates in the C# condition. |
-| `reduce` cannot stop early | **guaranteed** | It visits every element. |
+| `reduce` visits every element unless an exception ends it | **guaranteed** | It has no `break`. |
 | `emit()` is synchronous and `setImmediate` is a later turn | **guaranteed** | Documented Node.js behavior. |
 | Lisp's `or` stops at the first true method | **guaranteed** | Standard method combination. |
 | CMake's `AND` evaluates both operands | **accidentally exploited** | Observed; not promised in the documentation as far as the guide could find, and the program needs it. |
-| m4 expands arguments before the call | **guaranteed** | Documented. It is the stop rule. |
+| m4 expands unquoted arguments before the call | **guaranteed** | Documented. It is the stop rule. |
 
 **Costs to state.**
 

@@ -8,6 +8,12 @@ Every abstraction hides something, and sooner or later the hidden thing shows. T
 
 These ideas explain the three tags used in every lesson. **Guaranteed** means the specification promises it. **Implementation-permitted** means one implementation allows it. **Accidentally exploited** means it works, and nobody promised it. The concepts below give you the vocabulary for each: leaky abstractions, undefined and unspecified behavior, portability, optimizers, Hyrum's law, time complexity, ReDoS and reproducibility (writing down every input so that the same sources give the same result).
 
+**After this chapter you can:**
+
+- Classify a behavior as guaranteed, implementation-permitted or accidentally exploited, and name the evidence for your answer.
+- Explain why a regex that is fast on every test can take a year on one bad input, and why that input is a denial-of-service risk (ReDoS).
+- Explain Hyrum's law, and why an optimizer may remove code that the language says nobody can see.
+
 ## Leaky abstractions
 
 An abstraction hides details so that you can think at a higher level. A *leaky* abstraction lets the hidden details show through when something goes wrong, or when speed matters. Joel Spolsky named the "Law of Leaky Abstractions" in 2002: every non-trivial abstraction leaks, at least a little. This book is a collection of leaks, found on purpose. "Matching text" leaks its backtracking cost. A build tool's "dependency" leaks file timestamps. LINQ's "query" leaks the limits of its SQL provider. You do not need to give up the abstraction. You need to know one layer below it.
@@ -72,7 +78,7 @@ Software is portable if it runs correctly in more than one environment: another 
 
 ## Optimizers
 
-An optimizing compiler rewrites your program so that it runs faster or uses less memory, but it must keep the *observable behavior* that the language defines (the "as-if" rule). It exists so that you can write clear code and still get fast code. The leak is that anything the language does not count as observable may disappear. In [`regex-pcre2`](../../src/regex-pcre2/README.md) callouts only mean something if the engine visits them, and the optimizer may skip them. So the program compiles the pattern with `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` and `PCRE2_NO_DOTSTAR_ANCHOR`, and it does not use the JIT, which has no callout support.
+An optimizing compiler rewrites your program so that it runs faster or uses less memory, but it must keep the *observable behavior* that the language defines (the "as-if" rule). It exists so that you can write clear code and still get fast code. The leak is that anything the language does not count as observable may disappear. In [`regex-pcre2`](../../src/regex-pcre2/README.md) callouts only mean something if the engine visits them, and the optimizer may skip them. So the program compiles the pattern with `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` and `PCRE2_NO_DOTSTAR_ANCHOR`, and it does not use the JIT. It uses the interpreter, which runs every callout in order.
 
 - **Use it when:** trust it for pure code, and measure before you hand-optimize.
 - **Avoid it when:** correctness depends on effects the language can discard.

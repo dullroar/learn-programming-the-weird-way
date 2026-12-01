@@ -1,24 +1,23 @@
 ---
-id: s03-fix-concepts
-status: pending
-depends_on: [s02-fix-entry-readmes]
+id: s02-fix-entry-readmes
+status: done
+depends_on: [s01-verify-source-issues]
 touches:
-  - lessons/cs-source/**
-  - lessons/cs/**
-  - lessons/index.md
-  - src/regex-pcre2/README.md
-  - plans/es-review-upstream/records/s03-fix-concepts.md
-  - plans/es-review-upstream/steps/s03-fix-concepts.md
+  - src/*/README.md
+  - src/awk/timecards.awk
+  - lessons/**
+  - plans/es-review-upstream/records/s02-fix-entry-readmes.md
+  - plans/es-review-upstream/steps/s02-fix-entry-readmes.md
 lane: none
-gate: test -s plans/es-review-upstream/records/s03-fix-concepts.md && python3 lessons/book/build.py --check && git diff --check
+gate: test -s plans/es-review-upstream/records/s02-fix-entry-readmes.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:48:14Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
-# Fix the confirmed source issues in the concept chapters
+# Fix the confirmed source issues in the entry READMEs
 
-Rows of `plans/es-review-upstream/records/s01-verified.md` for this step: SI-019 to SI-027.
+Rows of `plans/es-review-upstream/records/s01-verified.md` for this step: SI-003 to SI-010, SI-012 to SI-018, SI-030.
 
 ## Change
 
@@ -26,10 +25,10 @@ Rows of `plans/es-review-upstream/records/s01-verified.md` for this step: SI-019
 - Change the smallest piece of text that corrects the claim. Keep the voice of the book (`house-style.md`): short sentences, active voice, no new jargon.
 - When a row names two places with the same sentence (an entry README and the lesson page that copies it), change both. Search for the old sentence in the whole repository: `grep -rn "<a few words of the old sentence>" --include=*.md .`.
 - `teaches:` in a README front matter must stay equal to the bold **Teaches you:** line (`house-style.md`).
-- SI-020 is a sequence diagram. Either label it as a simplification or add the missing call. Choose the smaller change.
-- SI-021 also names `src/regex-pcre2/README.md` line 104. Change both places.
+- SI-030 is a comment in `src/awk/timecards.awk` line 37. Change only the comment. Then run `sandbox/run.sh src/awk` if Docker is available, and record the result.
+- SI-010 and SI-018 are diagram texts. Change the label and the `accDescr` together and run `python3 lessons/book/build.py --check-diagrams` if the Mermaid CLI is installed.
 - After the edits run `python3 lessons/book/build.py --generate`, then `python3 lessons/book/build.py --check`. A change to a README or to a concept source changes generated pages. Commit them with the edit.
-- `plans/es-review-upstream/records/s03-fix-concepts.md`: one line for each row: fixed (with the file) or skipped (with the verdict).
+- `plans/es-review-upstream/records/s02-fix-entry-readmes.md`: one line for each row: fixed (with the file) or skipped (with the verdict).
 
 ## Done when
 

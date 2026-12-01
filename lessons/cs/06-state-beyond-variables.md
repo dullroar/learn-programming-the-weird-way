@@ -8,6 +8,12 @@ If a language has no variables, or if you may not use them, where can a program 
 
 None of these looks like "state" in the way that a variable does, and every one of them is. The concepts below are the places where it can hide: the call stack, the stack as a data structure, scope and binding, closures (a function plus its environment), code as data, reflection, dependency graphs, database triggers and serialization (a program or a state written down as bytes, and what it takes to read it back and run it). The first concept is state itself, and the lesson is a habit: for every program, ask *where does it live?* You will find a table of the entries' answers in [By goal](../goals.md).
 
+**After this chapter you can:**
+
+- Name where a program keeps what it remembers when it has no variables (a stack of marks, rewritten text, files on disk, regex captures).
+- Explain a closure as a function plus its environment, and predict what it still remembers after its creator returns.
+- Explain what it takes to read a serialized program or state back and run it, and why that step needs a check.
+
 ## State
 
 State is whatever a program remembers between steps. Without it, nothing could be computed. The interesting question is *where it lives*: in variables, on a stack, on the heap, in a file, in a database, in an environment variable, over the network. This book's first goal is to ask that question about every program. The answers here are surprising. State lives in the target of a `GO TO`, in one line of text, in which files exist on disk, in the captures of a regex, in the text of functions, in the input stream and in the depth of trigger recursion. See the table in [By goal](../goals.md).
@@ -123,7 +129,7 @@ Only the top can be reached. A push adds on top and a pop removes from the top, 
 
 | Entry | Language | How it relates | What it teaches |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demonstrates | That a stack language needs one `begin ... until` and a pipe to be a whole program. |
+| [`forth`](../../src/forth/README.md) | Forth | demonstrates | That this Forth program needs one `begin ... until` and a pipe to be a whole program. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demonstrates | That the text interpreter's parse position is a program counter, if you let it be, and that the data stack can be a program's only memory. |
 | [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demonstrates | That a regex can use a stack to count. |
 
@@ -133,7 +139,7 @@ Only the top can be reached. A push adds on top and a pop removes from the top, 
 
 ```mermaid
 flowchart TB
-    accTitle: Scope sets the search region for a name, and binding is the value the name resolves to
+    accTitle: Scope sets the search region for a name, and binding links the name to the value it resolves to
     accDescr: Two nested boxes. The outer scope binds x to 10 and y to 20. The inner scope, drawn inside it, binds x to 99. An expression x plus y runs inside the inner scope. The lookup for x finds x equals 99 in the inner scope first, so the outer x is shadowed. The lookup for y finds nothing in the inner scope, so it goes outward and finds y equals 20. The result is 99 plus 20, which is 119.
     subgraph OUT["Outer scope"]
         direction TB

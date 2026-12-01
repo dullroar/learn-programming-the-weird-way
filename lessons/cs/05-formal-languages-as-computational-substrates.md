@@ -8,6 +8,12 @@ A formal language is a notation with strict rules that a machine can process. Th
 
 This chapter gives you the theory underneath: the Chomsky hierarchy (how much machine does a notation need?), parsing, rewriting, macros and declarative languages, interpreters and virtual machines (a representation plus something that gives it behavior) and category theory, a small part of which is useful for saying exactly what a pipeline preserves. It ends with two security ideas that explain why this matters outside the book. If an input language is more powerful than its authors realized, then reading the input is the same as running a program. See [language-theoretic security](#language-theoretic-security) and [weird machines](#weird-machines).
 
+**After this chapter you can:**
+
+- Place a notation on the Chomsky hierarchy by naming how much machine it needs.
+- Explain why an input language that is more powerful than its authors realized makes reading the input the same as running a program.
+- Identify the weird machine in an entry: name the input that drives it and the computation that nobody intended, as a security review of a parser would.
+
 ## The Chomsky hierarchy
 
 In 1956 Noam Chomsky sorted formal languages into four classes by power: regular, context-free, context-sensitive and unrestricted. Each class needs a stronger machine to recognize it: a finite automaton, a pushdown automaton (a finite machine plus a stack), a bounded Turing machine and a full Turing machine. It exists to answer a practical question: *how much machine does this notation need?* A regular expression, in the classic sense, cannot check that brackets are balanced, because that needs a stack. Real regex engines go beyond the classic class. .NET's balancing groups in [`regex-dotnet`](../../src/regex-dotnet/README.md) give the engine a stack of captures, and that is exactly the extra power.

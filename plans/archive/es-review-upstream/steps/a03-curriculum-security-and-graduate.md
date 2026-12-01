@@ -1,6 +1,6 @@
 ---
 id: a03-curriculum-security-and-graduate
-status: pending
+status: done
 depends_on: [a02-chapter-outcomes]
 touches:
   - docs/curriculum.md
@@ -12,9 +12,9 @@ touches:
 lane: none
 gate: grep -qi 'security' docs/curriculum.md && grep -q 'Graduate track' docs/curriculum.md && python3 lessons/curriculum/build.py --check && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:56:25Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Curriculum: name the security strand and add a graduate track with primary sources
 

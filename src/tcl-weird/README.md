@@ -60,14 +60,14 @@ sequenceDiagram
     participant U as unknown handler
     participant T as tcl_code table
     H->>D: INSERT the first card
-    loop each INSERT fires the trigger, while the total is 40 or less
+    loop each INSERT fires the trigger
         D->>H: SQL function tcl calls the Tcl command born
         H->>U: born does not exist yet, so Tcl calls unknown
         U->>T: look up the proc's params and body
         T-->>U: the text of the proc
         U->>H: define the proc, retry the call
         H-->>D: the row is printed
-        D->>D: INSERT the next card: the trigger fires again
+        D->>D: draw and INSERT the next card, only while the total is 40 or less
     end
     D-->>H: total is over 40, no insert: the trigger chain ends
     H->>H: print the summary

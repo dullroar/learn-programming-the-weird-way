@@ -61,9 +61,9 @@ flowchart TD
     G --> H["Single: forces the lazy pipeline and returns its one value"]
 ```
 
-**What this shows:** the same data path as [`LinqChallenge1`](../LinqChallenge1/README.md), written with query syntax. The `where` clause is the stop rule: it recomputes a prefix sum for each day instead of keeping a running total in a variable. Nothing runs until the closing `Single()`.
+**What this shows:** the same data path as [`LinqChallenge1`](../LinqChallenge1/README.md), written with query syntax. The `where` clause applies the cap: it recomputes a prefix sum for each day instead of keeping a running total in a variable. Nothing runs until the closing `Single()`.
 
-**Why this mechanism matters:** query syntax is only a way to write method calls. The compiler turns `where`, `let` and `select` into the same `Where`, `Select` and `SelectMany` calls, so the execution engine does not change. The one-row query around each `void` call is a joke that proves how far the syntax reaches.
+**Why this mechanism matters:** query syntax is only a way to write method calls. The compiler lowers `where` to `Where`, `let` to a `Select` projection and a further `from` to `SelectMany`. An identity `select` may be dropped. So the execution engine does not change. The one-row query around each `void` call is a joke that proves how far the syntax reaches.
 
 ## How the stunt works
 
@@ -111,7 +111,7 @@ Three things in this file cannot be query syntax, because the language simply ha
 ## Gotchas worth knowing
 
 - The embedded one-row queries around `tracked`, `saved`, `line`, `window`, `pulse`, the `Lines` fold step, and the window's text join are gratuitous. Removing any of them and calling the wrapped expression directly would behave identically and read more plainly. They exist because the challenge asked for maximum, deliberate perversity - "twisted thinking is good thinking" - not because they improve the code. The EF phase's `where`/`orderby`/`select`, by contrast, is not gratuitous: it replaced an actual fluent `Where`/`OrderBy`/`Select` chain that was doing real work.
-- Same prefix-sum cap and mutation-in-place caveats from the earlier draft apply here; see [Variant A's README](../LinqChallenge1/README.md#gotchas-worth-knowing) for the shared ones (eager `SaveChanges()` timing, in-place list mutation inside `Aggregate`).
+- Same prefix-sum cap and mutation-in-place caveats from Variant A apply here; see [Variant A's README](../LinqChallenge1/README.md#gotchas-worth-knowing) for the shared ones (eager `SaveChanges()` timing, in-place list mutation inside `Aggregate`).
 - `Console.WriteLine` calls inside the `window` `let` exist purely so `check.ps1` can verify the persisted report from stdout.
 
 See [the root README](../../README.md#the-results-so-far) for how this compares to the other one-statement entries, and [`src/LinqChallenge1`](../LinqChallenge1/README.md) for the fluent-chain variant of the same idea.

@@ -2,6 +2,12 @@
 
 Entries: [`src/find-posix`](../../src/find-posix/README.md) (portable) and [`src/find-gnu`](../../src/find-gnu/README.md) (every GNU extra). `find` is a file search tool. Here it is asked to run a program, and the only thing it is allowed to be is a file search tool: one command, four primaries, no variables.
 
+**After this lesson you can:**
+
+- Trace how a tree walk that digs its own tree acts as a loop.
+- Explain a directory tree as a store of state, with the depth of a path as a counter.
+- Name the cost: a path more than a hundred names deep, a `*` that crosses `/` and a walk that changes what it walks.
+
 ## What makes find special
 
 A `find` command is an **expression**. It is evaluated once for every file in a tree, left to right, and it stops early, like `&&` and `||` do. Tests (`-name`, `-path`) return true or false. Actions (`-exec`, `-print`) do something and also return true or false. That is all find has: booleans, patterns, side effects and a walk.
@@ -9,7 +15,7 @@ A `find` command is an **expression**. It is evaluated once for every file in a 
 | Feature | What it teaches |
 | --- | --- |
 | `-a` (and) is implied and binds tighter than `-o` (or) | `A -a B -o C -a D` is "if A and B, else if C and D". A chain of `-o` branches is a `case` statement, with short-circuit evaluation for free. |
-| `-exec` returns the program's exit status | A command is also a test. A `mkdir` that fails makes the rest of the `-a` chain false. Control flow by error code. |
+| `-exec` is true if the program exits with 0 | A command is also a test. A `mkdir` that fails makes the rest of the `-a` chain false. Control flow by error code. |
 | `-path` patterns are globs where `*` crosses `/` | `-path '*/0/*/0/*'` means "the path has at least two directories named `0`". The path is a string, and a glob is a way to count in it. |
 | The walk visits a directory before it reads its entries | If `-exec` makes a directory inside the one being visited, the walk goes into it next. This is the loop. POSIX does not promise it. |
 

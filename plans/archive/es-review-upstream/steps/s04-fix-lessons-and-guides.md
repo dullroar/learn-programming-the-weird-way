@@ -1,6 +1,6 @@
 ---
 id: s04-fix-lessons-and-guides
-status: pending
+status: done
 depends_on: [s03-fix-concepts]
 touches:
   - lessons/**
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: test -s plans/es-review-upstream/records/s04-fix-lessons-and-guides.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:51:07Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the confirmed source issues in the lessons, the study guides and the curriculum
 

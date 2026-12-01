@@ -62,7 +62,7 @@ Both Forth entries save the cards in one SQLite transaction and print a summary.
 ```mermaid
 flowchart TD
     accTitle: forth: one begin until loop over a word called card
-    accDescr: A flowchart. The word main sets up, which opens a pipe to sqlite3, and writes the schema. The word run is a begin until loop. Each pass runs card, which draws hours, adds them to the total variable, bumps the card count, prints the row, and sends the INSERT through the pipe. Then over-40 leaves a flag on the stack, and until consumes it. If the flag is false, the loop repeats. If it is true, run ends, and main commits, closes the pipe and reports.
+    accDescr: A flowchart. The word main sets up, which opens a pipe to sqlite3, and writes the schema. The word run is a begin until loop. Each pass runs card, which draws hours, adds them to the total variable, bumps the card count, prints the row, and sends the INSERT through the pipe. Then over-40? leaves a flag on the stack, and until consumes it. If the flag is false, the loop repeats. If it is true, run ends, and main commits, closes the pipe and reports.
     A["main: open the pipe to sqlite3, write the schema"] --> B["run: begin"]
     B --> C["card: draw hours, add to total, bump cards"]
     C --> D["Print the row; send the INSERT through the pipe"]

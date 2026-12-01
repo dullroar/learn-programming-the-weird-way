@@ -2,6 +2,8 @@
 
 Entries from anyone are welcome. This repository is, on purpose, a collection of programs that run code from places code shouldn't run: regex engines, markup parsers, build tools, a text interpreter's own parse pointer. Because of that, an entry from someone we don't know is treated as untrusted until we have read it, understood it, and run it somewhere it can't hurt anyone. None of this is personal; it is the same review whoever you are.
 
+Want to translate the book instead of sending an entry? Read [TRANSLATING.md](TRANSLATING.md) first. It describes how the Spanish edition was made.
+
 ## What a pull request may contain
 
 - **One new folder under `src/`**, and optionally one new row in the results table in `README.md`. Nothing else: no changes to `sandbox/`, `.github/`, the root build files, the Gradle wrapper, or other entries. `sandbox/scope-check.sh` rejects anything outside that.

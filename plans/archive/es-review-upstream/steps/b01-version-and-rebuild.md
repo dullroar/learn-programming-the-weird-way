@@ -1,6 +1,6 @@
 ---
 id: b01-version-and-rebuild
-status: pending
+status: done
 depends_on: [a03-curriculum-security-and-graduate, t01-translating-guide, k01-untrack-pyc]
 touches:
   - lessons/book/metadata.yaml
@@ -16,9 +16,9 @@ touches:
 lane: none
 gate: test -s plans/es-review-upstream/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/es-review-upstream/records/b01-rebuild.md && grep -Eq '^commit-for-translators: ' plans/es-review-upstream/records/b01-rebuild.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T02:01:34Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Set the version, rebuild the three documents and record the commit for the translators
 

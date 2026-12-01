@@ -157,7 +157,7 @@ Answer each question in your own words before you read the italic text. Say what
 1. **Trace.** In `ex-weird` with `DICE="2 2 2 2 2"` (12 hours each), give the mark position and tape instruction after each pass. *(12 `@a`, 24 `@a`, 36 `@a`, 48 `"`. Four cards. The fifth die is unused.)*
 2. **Explain.** Why does a debugger that watches `WS-TOTAL` and `WS-ENTRIES` in `cobol-weird` give an incomplete picture? *(The next category is stored in the target of the `GO TO` in `NEXT-CARD`, which is not a variable. You must also know the last `ALTER` that ran.)*
 3. **Transfer.** Name where the next step is stored in a recursive-descent parser, and in a game's main loop. *(A parser: the call stack and the input position. A game loop: the loop statement and the game-state object, with the frame as the clock.)*
-4. **Evidence.** A reviewer says, "Make's loop state is only the set of `.tc-N.mk` files." Design a test that could fail. *(Run in an empty directory, record the files after each pass and check that deleting one changes the card count and the restart count. The negative control is a run that leaves a stale file, which the entry refuses. Claim label: implementation-permitted.)*
+4. **Evidence.** A reviewer says, "The files carry the loop state of Make." Design a test that could fail. *(Run in an empty directory, record the files after each pass and check that deleting one changes the card count and the restart count. The negative control is a run that leaves a stale file, which the entry refuses. Claim label: implementation-permitted.)*
 
 ## Further reading
 

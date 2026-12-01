@@ -4,6 +4,12 @@ Entries: [`src/javascript`](../../src/javascript/README.md) (the original's bodi
 
 For an advanced reading path with traces and experiments, see the [JavaScript study guide](../study-guides/languages/javascript.md).
 
+**After this lesson you can:**
+
+- Find the loop body of a `for` with an empty body, and the state in a closure or a listener.
+- Explain how closures hold hidden state and how listeners choose what runs next.
+- Name the cost: a spent iterator that gives nothing with no error, effects inside `map` and an emitter with no backpressure.
+
 ## What makes JavaScript special
 
 | Feature | What it teaches |

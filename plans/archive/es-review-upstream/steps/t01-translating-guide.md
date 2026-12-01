@@ -1,6 +1,6 @@
 ---
 id: t01-translating-guide
-status: pending
+status: done
 depends_on: [o01-decisions]
 touches:
   - TRANSLATING.md
@@ -12,9 +12,9 @@ lane: none
 gate: test -s TRANSLATING.md && grep -q 'TRANSLATING.md' CONTRIBUTING.md && grep -q 'aprende-a-programar-como-un-bicho-raro' README.md && python3 lessons/book/build.py --check && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:44:00Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Add the translation guide and link the Spanish edition
 

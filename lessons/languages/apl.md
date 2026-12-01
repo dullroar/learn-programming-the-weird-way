@@ -6,6 +6,12 @@ For an advanced reading path with traces and experiments, see the [APL study gui
 
 APL gets a page to itself, because it is the odd one out in the whole repo. Every other language here was built to *run* programs. APL began as a way to *describe* them.
 
+**After this lesson you can:**
+
+- Read the straight APL entry as whole-array operations and say what replaces its loop.
+- Explain how a function that writes its successor stores a program as data.
+- Name the risks of generated code: dynamic scope, a silent structural failure and `⍎` on assembled text as an injection shape.
+
 ## APL was meant for the whiteboard
 
 Kenneth Iverson devised the notation in the late 1950s and published it in *A Programming Language* (1962) as a way to write down algorithms and, famously, to specify the architecture of computers. It was a **design language** first. Implementations came afterwards, once people realized the notation was executable. That origin explains everything odd about it:

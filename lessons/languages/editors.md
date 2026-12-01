@@ -4,12 +4,18 @@ Entries: [`src/ed-weird`](../../src/ed-weird/README.md) (the buffer is the machi
 
 For an advanced reading path with traces and experiments, see the [ed and Ex study guide](../study-guides/languages/ed-and-ex.md).
 
+**After this lesson you can:**
+
+- Trace an ed or Ex script as a series of rewrites of the buffer.
+- Explain how lines of text and marks serve as state, such as a unary counter.
+- Explain why a register that runs data is `eval`, and why the script depends on the exact positions of lines.
+
 ## What makes ed special
 
 | Feature | What it teaches |
 | --- | --- |
 | Addresses: `3`, `.`, `$`, `.-1`, `/re/` | A line is reached by number, by position or by pattern. An address is a reference into the data, as a pointer or an index is. |
-| `s/re/text/` | Substitution is a conditional rewrite. If the pattern matches, the text changes. If not, nothing happens. |
+| `s/re/text/` | Substitution is a conditional rewrite. If the pattern matches, the text changes. If not, `ed` reports an error (`?`), which stops a script. |
 | `g/re/command-list` | The global command marks every line that matches, then runs the commands for each one, in order. It is the only loop ed has. |
 | `t`, `m`, `j`, `d` | Copy, move, join and delete whole lines: ed's way to build and tear down data. |
 | No arithmetic and no variables | Numbers must be written as text. In the entry they are rows of marks. |
