@@ -67,7 +67,7 @@ Control flow is the order in which a program's steps run: one after another, a c
 
 ## The program counter
 
-The program counter is a register that holds the address of the next instruction. After each step it moves forward by one, unless a jump sets it somewhere else. It exists because a machine needs to know "where am I?". Every interpreter has one, even if it has a different name. In [`forth-weird`](../../src/forth-weird/README.md) the role is played by `>in`, the position of the text interpreter in the current line. The program *moves `>in` backward* to repeat itself. In [`cobol-weird`](../../src/cobol-weird/README.md) it is the destination of one `GO TO`.
+The program counter is a register that holds the address of the next instruction. After each step it moves on, unless a jump sets it somewhere else. In an instruction-index model it moves forward by one. In a byte-addressed machine it moves by the width of the instruction, and `>in` moves through text. It exists because a machine needs to know "where am I?". Every interpreter has one, even if it has a different name. In [`forth-weird`](../../src/forth-weird/README.md) the role is played by `>in`, the position of the text interpreter in the current line. The program *moves `>in` backward* to repeat itself. In [`cobol-weird`](../../src/cobol-weird/README.md) it is the destination of one `GO TO`.
 
 - **Use this idea when:** you debug, or write an interpreter, a debugger or a virtual machine. These are the cases where reaching for the "where am I" value is legitimate.
 - **Avoid it when:** ordinary application code would need direct access to it.

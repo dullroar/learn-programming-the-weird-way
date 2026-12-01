@@ -44,7 +44,7 @@ One run of [[entry:javascript-events]] with three cards of 19 hours, with `>name
 <done <finished <total-updated <card-saved <card-created <generate   <- turn 4: card 3 (57 hours)
 ```
 
-The nesting is the call stack. Inside one turn the events are *calls*: `card-created` runs inside `generate`, and `generate` cannot return until it has. Between turns the stack is empty, and the event loop is back in charge. The picture:
+The nesting is the call stack. Inside one turn the events are *calls*: `card-created` runs inside `generate`, and `generate` cannot return until it has. Between turns the stack is empty, and the event loop is back in charge. The picture is a simplified view: the `total-updated` call is left out.
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +71,7 @@ The sources are the Node.js [`events` documentation](https://nodejs.org/api/even
 - **`emit()` is synchronous.** Listeners run in registration order, before `emit` returns. This is documented, so it is a promise and not an accident.
 - **The name `error` is special.** `emit('error', e)` with no listener *throws* `e`. Every other name with no listener does nothing.
 - **A copy of the listener list is made for each `emit`.** A listener that removes listeners (or adds some) changes the *next* emit, not the one in flight.
-- **Timers, immediates and microtasks have an order**, and it is not the order you might guess. After the current code finishes, Node runs `process.nextTick` callbacks, then promise callbacks (microtasks), and then goes round the event loop: expired timers, then I/O callbacks, then `setImmediate` callbacks and so on. When `setTimeout(fn, 0)` and `setImmediate(fn)` are called from the main module, which runs first is *not promised*: it depends on how fast the process started. Inside an I/O callback, `setImmediate` always runs first. This is implementation-dependent behavior of the kind that [[hyrums-law]] describes, so [[entry:javascript-events]] uses `setImmediate` alone and never depends on the order between two of them.
+- **Timers, immediates and microtasks have an order**, and it is not the order you might guess. After the current code finishes, Node runs `process.nextTick` callbacks, then promise callbacks (microtasks). This is the order in a CommonJS module. In an ES module, the promise callbacks run first. Then Node goes round the event loop: expired timers, then I/O callbacks, then `setImmediate` callbacks and so on. When `setTimeout(fn, 0)` and `setImmediate(fn)` are called from the main module, which runs first is *not promised*: it depends on how fast the process started. Inside an I/O callback, `setImmediate` always runs first. This is implementation-dependent behavior of the kind that [[hyrums-law]] describes, so [[entry:javascript-events]] uses `setImmediate` alone and never depends on the order between two of them.
 - **An `async` listener's failure is not caught by a `try` around `emit`.** The listener returns a promise, and `emit` has already returned. The option `captureRejections` turns such a rejection into an `error` event.
 - **Listeners need an owner.** A listener that nobody removes can keep a whole object alive. Node warns when one event has more than ten listeners, because that is usually a leak. A timer or an immediate left behind can keep the process from ending. [[entry:javascript-events]] ends by removing every listener, and its lab checks that no timer or immediate is left.
 
