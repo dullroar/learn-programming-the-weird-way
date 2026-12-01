@@ -2,6 +2,16 @@
 
 *Learn Programming the Weird Way!* is numbered from **v3** on, so you can see which edition added what. Earlier editions were not numbered. Each release adds a section here, newest first. The edition number lives in [`metadata.yaml`](metadata.yaml) (`book-version`) and on the title page; `build.py` checks that they agree with this file.
 
+## v6
+
+A new outline with four parts, chapter numbers that agree in the three documents, a corrected rubric, corrections from the cold read of the Spanish edition, and a pointer to that edition.
+
+- **The outline.** The book has four parts: Concepts, Languages, Patterns and problems, and Practice. A part title has no number. The introduction, the four index pages ("By goal", "By computer science concept", "By language", "By solution pattern") and the back index have no number. The 10 concept chapters print as chapters 1 to 10, the 15 language lessons as chapters 11 to 25, "Problems overcome" and "Blocking problems" as chapters 26 and 27, and the exercises and the answer key as chapters 28 and 29. Before this version, the numbers followed the order of the files and counted the introduction and the index pages.
+- **The same numbers in the three documents.** The study guides and the curriculum use the chapter numbers of the book. The curriculum build takes them from the same outline as the book build, so they cannot drift apart.
+- **The corrected rubric.** The rubric marks five dimensions with L (the prediction log), 2 points each, so one entry is worth 10 points. The old text said four dimensions and 8 points.
+- **Corrections from the cold read of the Spanish edition.** The labels for `ObjectDataProvider` and for the GNU Make remake and restart are now "guaranteed" everywhere (the use as a loop is the stunt). The text on the PCRE2 JIT, on the `for` initializer in JavaScript and C#, on the chapter 10 cross-references, and on "three substrates" is corrected.
+- **A pointer to the Spanish edition.** One paragraph in Spanish, "¿Prefieres leer en español?", is near the front of the README, the book, the study guides and the curriculum.
+
 ## v5
 
 Stated aims, outcomes for every chapter and lesson, a security strand and a graduate track, and corrections from the Spanish translation.
