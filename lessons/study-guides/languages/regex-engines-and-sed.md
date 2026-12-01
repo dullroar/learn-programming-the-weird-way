@@ -167,7 +167,7 @@ The scratch copy drew from the command line instead of `Random`. With draws `15 
 | Pass 1: Meetings | 41, then 26 | 15 | stack `b` non-empty, picker takes Meetings, 15 letters `a` each pop one `b` and push one `s` |
 | Pass 2: Coding | 26, then 7 | 34 | 19 letters |
 | Pass 3: Debugging | 7, then 0 | 46 | 12 letters: the first 7 pop a token and the last 5 pop nothing, because the conditional `(?(b)...)` finds the stack empty |
-| Pass 4 test | 0 | 46 | `(?(b)...|(?!))` finds `b` empty and takes `(?!)`, which fails the pass. The `*` ends and the match *succeeds* |
+| Pass 4 test | 0 | 46 | `(?(b)...\|(?!))` finds `b` empty and takes `(?!)`, which fails the pass. The `*` ends and the match *succeeds* |
 
 The crossing card can overshoot the budget in the middle of its hours. Only the next pass is refused. The [fixed-tape check](../../../src/regex-dotnet/check.sh) runs five tens through the original pattern and then the same tape through the pattern with `(?!)` appended. On .NET SDK 10.0.401 the first reports 50 hours across five rows with exit 0; the failure reports zero hours and rows with exit 1. Both reports are appended to TSV.
 

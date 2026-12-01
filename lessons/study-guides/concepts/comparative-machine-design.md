@@ -13,7 +13,7 @@ When you finish, you should be able to:
 5. Choose, for a given need (testability, observability, portability), which design suits it, and say what it costs.
 6. Label claims as guaranteed, implementation-permitted or accidentally exploited.
 
-**Scope limits.** The guide compares; it does not re-teach each entry. It uses facts checked in the language guides and the concept guides. Its sources are [Comparative case studies](../../cs/09-comparative-case-studies.md) and [Solution patterns](../../patterns.md).
+**Scope limits.** The guide compares; it does not re-teach each entry. It uses facts checked in the language guides and the concept guides. Its sources are [Comparative case studies](../../cs/09-comparative-case-studies.md) and [By solution pattern](../../patterns.md).
 
 ## Before you begin
 
@@ -211,7 +211,7 @@ The README `assurance` key summarizes the weakest dependency the mechanism needs
 - **Who demands work.** [Evaluation, demand and laziness](evaluation-demand-and-laziness.md) develops the "advances the next step" column.
 - **What commits.** [Effects, errors and commitment](effects-errors-and-commitment.md) develops the last columns.
 - **What is promised.** [Portability, abstraction and cost](portability-abstraction-and-cost.md) develops the labels.
-- **In the book.** [Comparative case studies](../../cs/09-comparative-case-studies.md), including the table of every entry at a glance, and [Solution patterns](../../patterns.md), in particular [Control state outside variables](../../patterns.md#control-state-outside-variables) and [Programs stored as data](../../patterns.md#programs-stored-as-data).
+- **In the book.** [Comparative case studies](../../cs/09-comparative-case-studies.md), including the table of every entry at a glance, and [By solution pattern](../../patterns.md), in particular [Control state outside variables](../../patterns.md#control-state-outside-variables) and [Programs stored as data](../../patterns.md#programs-stored-as-data).
 
 ## Self-check
 
@@ -225,6 +225,6 @@ Answer each question in your own words before you read the italic text. Say what
 ## Further reading
 
 - [Comparative case studies](../../cs/09-comparative-case-studies.md) (this book): the role tables and the table of every entry at a glance.
-- [Solution patterns](../../patterns.md) (this book): mechanisms grouped across languages.
+- [By solution pattern](../../patterns.md) (this book): mechanisms grouped across languages.
 - [Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia): what "can express any computation" means, and why many odd systems qualify.
 - [Transition system](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia): the formal reading of "state plus allowed step".
