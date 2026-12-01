@@ -75,10 +75,10 @@ def check_curriculum(text=None, repo=REPO):
         if not re.search(r"flowchart|stateDiagram", src.split("\n", 1)[0]):
             add("the diagram must be a flowchart or a state diagram")
 
-    # printed chapter numbers: "Ch N" must be the chapter's number in the printed book (chapters.txt order, numbered from 1)
-    order = [l.strip() for l in study_guides.read(os.path.join(BOOKDIR, "chapters.txt")).splitlines() if l.strip() and not l.startswith("#")]
+    # printed chapter numbers: "Ch N" must be the chapter's number in the printed book (the numbers of lessons/book/build.py, step a01)
+    printed = load_book_build().printed_numbers()
     for m in re.finditer(r"\[Ch (\d+)\]\(\.\./lessons/(cs/[^)#]+)", text):
-        want = order.index(m.group(2)) + 1 if m.group(2) in order else None
+        want = printed.get(m.group(2))
         if want != int(m.group(1)):
             add(f"'Ch {m.group(1)}' links to {m.group(2)}, which is chapter {want} of the printed book")
     # the diagram's arrows must land on a node, not on the box around the nodes
