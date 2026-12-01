@@ -9,7 +9,7 @@ A `find` command is an **expression**. It is evaluated once for every file in a 
 | Feature | What it teaches |
 | --- | --- |
 | `-a` (and) is implied and binds tighter than `-o` (or) | `A -a B -o C -a D` is "if A and B, else if C and D". A chain of `-o` branches is a `case` statement, with short-circuit evaluation for free. |
-| `-exec` returns the program's exit status | A command is also a test. A `mkdir` that fails makes the rest of the `-a` chain false. Control flow by error code. |
+| `-exec` is true if the program exits with 0 | A command is also a test. A `mkdir` that fails makes the rest of the `-a` chain false. Control flow by error code. |
 | `-path` patterns are globs where `*` crosses `/` | `-path '*/0/*/0/*'` means "the path has at least two directories named `0`". The path is a string, and a glob is a way to count in it. |
 | The walk visits a directory before it reads its entries | If `-exec` makes a directory inside the one being visited, the walk goes into it next. This is the loop. POSIX does not promise it. |
 

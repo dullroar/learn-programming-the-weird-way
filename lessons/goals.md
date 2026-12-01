@@ -76,7 +76,7 @@ You do not know what a feature is for until you know what happens when you push 
 | Language | Strength the weird version reveals | Weakness it reveals |
 | --- | --- | --- |
 | APL | Array thinking replaces most loops; code is data | Hard to read, hard to type and hard to whiteboard (see [APL](languages/apl.md)) |
-| AWK | The record loop and pattern-action rules make parsing and filtering tiny | The portable subset is small, and the standard stops short of regex `RS` and `RT`, which are gawk extensions |
+| AWK | The record loop and pattern-action rules make parsing and filtering tiny | The portable subset is small, and the standard stops short of regex `RS` and the `RT` variable, which are gawk extensions |
 | C# | Expression-rich: LINQ, anonymous types, reflection and runtime XAML can all sit in one `for` header | `void` does not compose; `DbContext` is not thread-safe; statements, not expressions, are required at the top level |
 | CMake | `while()` re-expands its condition, and `MATCHES` leaves captures in variables | Its regex has no counted repetition, lookahead or backreferences |
 | COBOL | Decimal arithmetic and field pictures that do rounding and range checks as data | Control flow that `ALTER` can make unreadable; fixed columns; a vocabulary that is hard to extend |
