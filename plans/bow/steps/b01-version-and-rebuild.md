@@ -1,6 +1,6 @@
 ---
 id: b01-version-and-rebuild
-status: pending
+status: done
 depends_on: [x01-other-edition]
 touches:
   - lessons/**
@@ -17,9 +17,9 @@ touches:
 lane: none
 gate: test -s plans/bow/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/bow/records/b01-rebuild.md && grep -q '^all-book-tests: pass$' plans/bow/records/b01-rebuild.md && test "$(pdftotext -layout learn-programming-the-weird-way.pdf - | grep -c 'Prefieres leer en español')" -ge 1 && test "$(pdftotext -layout learn-programming-the-weird-way-study-guides.pdf - | grep -c 'Prefieres leer en español')" -ge 1 && test "$(pdftotext -layout curriculum.pdf - | grep -c 'Prefieres leer en español')" -ge 1 && test "$(pdftotext -layout curriculum.pdf - | grep -c 'four dimensions marked L')" -eq 0 && python3 lessons/study-guides/build.py --check && python3 lessons/curriculum/build.py --check && python3 lessons/book/build.py --check && ( for t in lessons/book/test_cs.py lessons/book/test_curriculum.py lessons/book/test_diagrams.py lessons/book/test_document_links.py lessons/book/test_editorial.py lessons/book/test_repo_identity.py lessons/book/test_repo_links.py lessons/book/test_study_guides.py; do python3 $t > /dev/null 2>&1 || { echo "FAIL $t"; exit 1; }; done ) && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T18:48:14Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Version 6: build the three documents twice and run every test
 
