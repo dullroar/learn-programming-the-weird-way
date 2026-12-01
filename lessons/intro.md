@@ -6,6 +6,8 @@ The [code challenge](../README.md) asks one question in many accents: *how far c
 
 The stunts are the door. These lessons are what is behind it.
 
+The book has three aims. The first is a survey of computer science, taught through old languages and new ones. The second is the habit of reading a program as an adversary would, which is a security skill. The third is to think without the usual constraints. The book does not teach you to attack systems. It teaches you to read code that you do not trust. Its motto: THERE ARE NO BLOCKERS, JUST NOT ENOUGH IMAGINATION.
+
 For the purposes of this book, WEIRD stands for **Weird Execution, Indirect Results and Data**. It does not, of course. But it is a surprisingly serviceable description of what these programs are up to.
 
 ## What the challenge does
@@ -98,6 +100,16 @@ Pair each weird program with the small, idiomatic version of the same behavior (
 
 Then see [goals](goals.md), what was [overcome](problems-overcome.md), what is still [blocked](blocking-problems.md) and the [exercises](exercises.md).
 
+### Three documents
+
+This project has three documents. They share the same entries and the same ideas.
+
+| Document | How to use it |
+| --- | --- |
+| The book (this document) | Read it: the ideas, the lessons and the exercises. |
+| [The study guides](study-guides/README.md) | Work through them: one fixed trace, predictions and evidence questions for each language family and concept. |
+| [The curriculum](../docs/curriculum.md) | Follow it: 16 weeks that put the book and the study guides in order. |
+
 ## A word of caution
 
-This is not a production style guide. Do not try any of it at work, and do not tell the boss. These programs work with **DEMO ONLY** data and local scratch storage. Run them in the [container or sandbox](exercises.md#running-things-safely).
+This is not a production style guide. Do not try any of it at work, and do not tell the boss. These programs work with **DEMO ONLY** data and local scratch storage. Run them in the [container or sandbox](exercises.md#running-things-safely). The caution is also a lesson: these programs do on purpose what an attacker does by surprise, and the chapter [Reading an adversarial program](cs/01-reading-an-adversarial-program.md) teaches how to read them.

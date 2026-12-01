@@ -1,6 +1,6 @@
 ---
 id: a01-intro-thesis-and-map
-status: pending
+status: done
 depends_on: [s04-fix-lessons-and-guides]
 touches:
   - lessons/intro.md
@@ -13,7 +13,7 @@ gate: grep -qi 'security' lessons/intro.md && grep -q 'study-guides' lessons/int
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command passed (grep checks, build.py --check, git diff --check); editorial tests 6 passed; 2026-11-30"
 ---
 # State the three aims in the introduction, and say how the three documents fit together
 
