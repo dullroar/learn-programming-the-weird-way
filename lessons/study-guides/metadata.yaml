@@ -1,7 +1,7 @@
 ---
 # Metadata for the standalone study-guides documents. Same shape as lessons/book/metadata.yaml.
 # `companion-to` must equal the book's title: study_guides.py fails when the book's edition changes, as a reminder to review the guides.
-companion-to: "Learn Programming the Weird Way! v4"
+companion-to: "Learn Programming the Weird Way! v5"
 title: "Learn Programming the Weird Way! Study Guides"
 subtitle: "Traces, predictions and evidence for advanced readers"
 author:
@@ -11,7 +11,7 @@ lang: en-US
 rights: "Copyright (c) 2026 Jim Lehmer and Ken Astl. MIT License."
 toc: true
 toc-depth: 2
-date: 2026-11-19
+date: 2026-11-30
 # A fixed identifier (a UUIDv5 of the study guides' name under the repository URL), so the EPUB does not get a random one.
 identifier: "urn:uuid:a9ad89cf-a41f-53c0-8fb3-eb7e6cb584bf"
 ---

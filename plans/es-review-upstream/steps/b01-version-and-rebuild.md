@@ -1,6 +1,6 @@
 ---
 id: b01-version-and-rebuild
-status: pending
+status: done
 depends_on: [a03-curriculum-security-and-graduate, t01-translating-guide, k01-untrack-pyc]
 touches:
   - lessons/book/metadata.yaml
@@ -18,7 +18,7 @@ gate: test -s plans/es-review-upstream/records/b01-rebuild.md && grep -q '^hashe
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command passed on 2026-11-30; hashes-equal: yes (second build in the worktree, not in an outside folder); exercise verifier not run"
 ---
 # Set the version, rebuild the three documents and record the commit for the translators
 

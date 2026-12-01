@@ -2,6 +2,15 @@
 
 *Learn Programming the Weird Way!* is numbered from **v3** on, so you can see which edition added what. Earlier editions were not numbered. Each release adds a section here, newest first. The edition number lives in [`metadata.yaml`](metadata.yaml) (`book-version`) and on the title page; `build.py` checks that they agree with this file.
 
+## v5
+
+Stated aims, outcomes for every chapter and lesson, a security strand and a graduate track, and corrections from the Spanish translation.
+
+- **The aims and a map of the three documents.** The intro now states the three aims of the book: a survey of computer science, the habit of reading a program as an adversary would, and thinking without the usual constraints. A table shows the three documents (the book, the study guides and the curriculum) and how to use each one.
+- **Outcomes for each chapter and lesson.** Every chapter and every language lesson ends its opening with three outcomes, "After this chapter you can:". Some are marked as security skills.
+- **A security strand and a graduate track in the curriculum.** The curriculum names the security strand across its weeks and adds a graduate track with readings (Trojan Source, Dijkstra, Hughes, Gray and the LangSec work).
+- **Corrections from the Spanish translation.** Reviewers of the Spanish edition found errors in entry READMEs, concept pages, lesson pages and study guides. They are fixed in the English source, including the Java, Kotlin, C#, LINQ, Forth, Tcl, PCRE2 and APL texts, the event-loop and monoid concepts, and several study-guide tables.
+
 ## v4
 
 A picture of how every program runs, one new entry and one new chapter, on events.
