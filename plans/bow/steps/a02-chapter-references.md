@@ -1,6 +1,6 @@
 ---
 id: a02-chapter-references
-status: pending
+status: done
 depends_on: [a01-outline]
 touches:
   - lessons/**
@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: test -s plans/bow/records/a02-chapter-references.md && python3 lessons/book/build.py --outline > /dev/null && grep -q 'chapter_references\|chapter-references\|ChapterReferences' lessons/book/test_*.py && python3 lessons/study-guides/build.py --check && python3 lessons/curriculum/build.py --check && python3 lessons/book/build.py --check && ( for t in lessons/book/test_cs.py lessons/book/test_curriculum.py lessons/book/test_diagrams.py lessons/book/test_document_links.py lessons/book/test_editorial.py lessons/book/test_repo_identity.py lessons/book/test_repo_links.py lessons/book/test_study_guides.py; do python3 $t > /dev/null 2>&1 || { echo "FAIL $t"; exit 1; }; done ) && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T18:39:33Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Make every reference to a chapter number agree with the printed book
 
