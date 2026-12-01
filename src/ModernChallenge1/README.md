@@ -59,7 +59,7 @@ flowchart TD
     F --> G["Double.IsNaN of the result is false: the for ends"]
 ```
 
-**What this shows:** the original stunt. One `for` statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call yields the `false` that ends the loop.
+**What this shows:** the original stunt. One `for` statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call returns. Then `Double.IsNaN(i.app.Run(...))` is `false`, which ends the loop.
 
 **Why this mechanism matters:** `Application.Run` is a UI framework's own loop, started from inside a loop condition. The animation fades the window by itself: nothing in `Program.cs` subscribes to an event to do it. See [`xaml`](../xaml/README.md) for a stricter view of what that runtime parsing does.
 
@@ -78,7 +78,7 @@ Everything between those two semicolons is the `for` statement. Read it as three
 
 | Clause | Job |
 | --- | --- |
-| **Initializer** | One `var i = new { ... }` builds every piece of state the loop needs (the SQLite context, the random source, a category enumerator, the WPF `Application`, a `Mutex`, and an `XElement` that will become part of a `DoubleAnimation`) as fields on one anonymous object. A `for` initializer allows only one declaration, even when the loop needs seven kinds of state - the anonymous object is the one legal container. |
+| **Initializer** | One `var i = new { ... }` builds every piece of state the loop needs (the SQLite context, the random source, a category enumerator, the WPF `Application`, a `Mutex`, and an `XElement` that will become part of a `DoubleAnimation`) as fields on one anonymous object. The loop needs seven kinds of state, and the anonymous object is the container this program uses to group mixed state in one declaration. |
 | **Condition** | `(from hours in i.totalHours select hours).Sum() <= 40d && i.categories!.MoveNext()`. While the running total is 40 or under and there is still a category left to hand out, the condition is `true` and the loop goes again. Once either runs out, the condition builds and shows the result window instead, inline. The category list has five names (`Meetings` repeats), so four 10-hour cards, a total of exactly 40, are followed by a fifth card instead of ending the run. (The 2008 original had four names and stopped there.) The window is the *value* that the comparison would have returned: `Double.IsNaN(i.app.Run(...))`. It is wrapped in a `Func<bool>` so that it can sit where a `bool` is expected. |
 | **Iterator** | Draws one random hour count, adds a new timecard row to the EF Core context, and starts a background `Thread` that calls `Mutex.WaitOne`, `SaveChanges`, and `Mutex.ReleaseMutex` - not directly, but through `MethodInfo.Invoke`. The reflection and the thread add nothing useful; they are here on purpose, as a time capsule of 2008-era style next to the EF Core code that replaced LINQ to SQL. |
 
@@ -93,7 +93,7 @@ The project deliberately keeps the original's shape. A clean modern rewrite woul
 | C# 3.0 / .NET 3.x project | SDK-style `net10.0-windows` WPF project | Current Windows WPF target |
 | `[STAThread]` and `Program.Main` | Kept as-is | WPF still needs a single-threaded UI entry point |
 | One empty-body `for` statement | Kept as-is | The challenge rule |
-| Anonymous object as loop state | Kept as-is | Still the only way to pack mixed state into one `for` initializer |
+| Anonymous object as loop state | Kept as-is | The container this program uses to pack mixed state into one `for` initializer |
 | `XElement` builds a `DoubleAnimation` | Kept as-is | Still fed into runtime XAML |
 | `List<float>` + LINQ `Sum()` | `List<double>` + LINQ `Sum()` | `double` is the common modern default |
 | `Environment.GetEnvironmentVariable("USERNAME")` | `Environment.UserName` | A direct, typed API for the same value |

@@ -101,7 +101,7 @@ Every port splits the work three ways: an **initializer** that builds the loop's
 Java uses the literal original shape: `for (init; condition; update) { }`, with the two semicolons.
 
 - **Initializer.** `var i = new Object() { ... }`. An anonymous class is the state holder, because the `for` initializer allows only one declaration. `var` keeps the anonymous type so its fields stay reachable. Fields: the Spring Boot context, the repository, the hours list, a category iterator, a lock, and an XML fragment.
-- **Condition.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. When the loop should end, the else branch builds the window, shows it, and turns the result into `false` with `Double.isNaN(int)`, the original's trick.
+- **Condition.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. When the loop should end, the else branch builds the window, shows it, and turns the result into `false` with `Double.isNaN(double)`, the original's trick. The `int` result is widened to `double`.
 - **Update.** The update is a comma-separated list: lock, add hours, stage a card, unlock, then `new Thread(...).start()`.
 - **Several steps in one expression.** Chain them: `Stream.of(x).peek(...).peek(...)`.
 - **Window.** The window is a Swing `JDialog`, described by Spring XML bean definitions that are built at runtime (`GenericXmlApplicationContext` over a string). A `javax.swing.Timer` bean fades the label colors. The modal dialog blocks until closed.

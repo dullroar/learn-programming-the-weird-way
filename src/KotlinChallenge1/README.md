@@ -85,7 +85,7 @@ flowchart TD
 
 The work splits three ways: an **initializer** that builds the loop's state, a **condition** that decides whether to keep going (and, on the last check, shows the window), and an **update** that does one pass of work. Comment banners in the source mark the boundaries.
 
-Kotlin has no three-part `for` and no semicolons, so the loop iterates a sequence: `for (pass in generateSequence(seed) { ... }) { }`.
+Kotlin has no three-clause `for` header, so the loop iterates a sequence: `for (pass in generateSequence(seed) { ... }) { }`.
 
 - **Initializer.** An `object { ... }` expression is the sequence seed.
 - **Condition.** `takeIf { if ... else ... }`. A null result ends the sequence. When the loop should end, the else branch shows the window and finishes with `.let { false }`, so `takeIf` returns null.

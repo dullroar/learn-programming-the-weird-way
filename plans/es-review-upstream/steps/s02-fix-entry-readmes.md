@@ -1,6 +1,6 @@
 ---
 id: s02-fix-entry-readmes
-status: pending
+status: done
 depends_on: [s01-verify-source-issues]
 touches:
   - src/*/README.md
@@ -13,7 +13,7 @@ gate: test -s plans/es-review-upstream/records/s02-fix-entry-readmes.md && pytho
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command passed (record non-empty, build.py --check ok, git diff --check clean), 2026-11-30. --check-diagrams and sandbox/run.sh src/awk not run (no Mermaid CLI; Docker check denied)."
 ---
 # Fix the confirmed source issues in the entry READMEs
 

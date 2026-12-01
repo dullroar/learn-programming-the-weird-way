@@ -25,7 +25,7 @@ Read the `for` header as a tiny language of three slots.
 
 | Clause | Where | What lives there |
 | --- | --- | --- |
-| **Initializer** | [L37-58](../../src/ModernChallenge1/Program.cs#L37-L58) | One `var i = new { ... }` anonymous object holding all state: EF Core context, `Random`, category enumerator, WPF `Application`, a `Mutex`, an `XElement` that becomes a `DoubleAnimation`. A `for` initializer allows one declaration, so the anonymous object is the one legal container. |
+| **Initializer** | [L37-58](../../src/ModernChallenge1/Program.cs#L37-L58) | One `var i = new { ... }` anonymous object holding all state: EF Core context, `Random`, category enumerator, WPF `Application`, a `Mutex`, an `XElement` that becomes a `DoubleAnimation`. The anonymous object is the container this program uses to group mixed state in one declaration. |
 | **Condition** | [L66-98](../../src/ModernChallenge1/Program.cs#L66-L98) | `(from hours in i.totalHours select hours).Sum() <= 40d && i.categories!.MoveNext() ? true : new Func<bool>(() => Double.IsNaN(i.app.Run(...))).Invoke()`. While the total is 40 or less the loop continues. Once it is not, the condition builds and shows the window inline and returns false. |
 | **Iterator** | [L106-130](../../src/ModernChallenge1/Program.cs#L106-L130) | Draws hours, adds a row to EF Core and starts a background `Thread` that calls `Mutex.WaitOne`, `SaveChanges` and `ReleaseMutex` *through `MethodInfo.Invoke`*. |
 
@@ -158,7 +158,7 @@ flowchart TD
     F --> G["Double.IsNaN of the result is false: the for ends"]
 ```
 
-**What this shows:** the original stunt. One `for` statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call yields the `false` that ends the loop.
+**What this shows:** the original stunt. One `for` statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call returns. Then `Double.IsNaN(i.app.Run(...))` is `false`, which ends the loop.
 
 **Why this mechanism matters:** `Application.Run` is a UI framework's own loop, started from inside a loop condition. The animation fades the window by itself: nothing in `Program.cs` subscribes to an event to do it. See [`xaml`](../../src/xaml/README.md) for a stricter view of what that runtime parsing does.
 
@@ -269,9 +269,9 @@ flowchart TD
     G --> H["Single: forces the lazy pipeline and returns its one value"]
 ```
 
-**What this shows:** the same data path as [`LinqChallenge1`](../../src/LinqChallenge1/README.md), written with query syntax. The `where` clause is the stop rule: it recomputes a prefix sum for each day instead of keeping a running total in a variable. Nothing runs until the closing `Single()`.
+**What this shows:** the same data path as [`LinqChallenge1`](../../src/LinqChallenge1/README.md), written with query syntax. The `where` clause applies the cap: it recomputes a prefix sum for each day instead of keeping a running total in a variable. Nothing runs until the closing `Single()`.
 
-**Why this mechanism matters:** query syntax is only a way to write method calls. The compiler turns `where`, `let` and `select` into the same `Where`, `Select` and `SelectMany` calls, so the execution engine does not change. The one-row query around each `void` call is a joke that proves how far the syntax reaches.
+**Why this mechanism matters:** query syntax is only a way to write method calls. The compiler lowers `where` to `Where`, `let` to a `Select` projection and a further `from` to `SelectMany`. An identity `select` may be dropped. So the execution engine does not change. The one-row query around each `void` call is a joke that proves how far the syntax reaches.
 
 ### Program flow of `PythonChallenge1`
 
