@@ -22,6 +22,7 @@ You need one language you know well, a shell and a container runtime. You do not
 4. Label a claim **guaranteed**, **implementation-permitted** or **accidentally exploited**, and give the evidence.
 5. Solve one problem under a constraint and compare the designs by more than line count.
 6. Say which problem of its time a language solved, and which of its ideas you still use.
+7. Explain how an input format, a pattern or an archive becomes a program when a trusted tool interprets it, and name one defense.
 
 ## The semester as an algorithm
 
@@ -63,6 +64,20 @@ The full set is too much for most weeks, so the work comes in three tiers.
 - **Required (about 6 hours).** The bold guide in the Read column, the four steps, and the first exercise in the Do column.
 - **Choose one (about 2 more hours).** A second exercise from the Do column, or a second guide from the Read column.
 - **Optional deepening.** The rest of the chapter, the book's language chapter for the week's language, and the source code.
+
+### Graduate track
+
+Graduate students do the required tier and replace the "Choose one" tier with one written task for each phase. Each task is one page. It relates one primary source to the entries of that phase. Say what the source predicted and what it missed.
+
+| Phase | Primary source to read | Written task |
+| --- | --- | --- |
+| W: Weird | Boucher and Anderson, "Trojan Source: Invisible Vulnerabilities" ([project page](https://trojansource.codes/)) | Relate the attack to your week 1 and week 2 entries. Which entry could hide a character? |
+| E: Execution | Dijkstra, "Go To Statement Considered Harmful", memo EWD 215 ([Dijkstra archive](https://www.cs.utexas.edu/~EWD/)) | Relate the argument to COBOL, Forth and Make. Which entry has a jump that the argument did not foresee? |
+| I: Indirect | Hughes, "Why Functional Programming Matters" (no approved free copy; see [John Hughes](https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist))) | Relate the case for laziness to the Haskell and JavaScript entries. Where does demand cost more than it saves? |
+| R: Results | Gray, "The Transaction Concept: Virtues and Limitations" (no approved free copy; see [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) | Relate the paper to your commit-point rows. Which effect in the regex, sed and AWK entries survives a failure? |
+| D: Data | Bratus and others, "Exploit Programming: From Buffer Overflows to Weird Machines and Theory of Computation" ([LangSec](https://langsec.org/)) | Relate the paper to the m4, Tcl and tar entries. Name one weird machine that the paper did not predict. |
+
+For graduate students, the written tasks replace the "Choose one" tier in the weekly work. They do not replace the required tier. The capstone must also include a comparison with one published design.
 
 ### The log
 
@@ -133,6 +148,20 @@ An adversarial program is written to surprise its reader. Treat every program as
 - **Follow the commit.** Find which effects survive a failure. Find what truly commits.
 - **Test the boundary.** The shared challenge keeps the first card that takes the total over 40. Exactly 40 continues. Boundaries hide bugs.
 - **Switch sides.** Write the program as its author. Then read it as its reviewer.
+
+## The security strand
+
+Security is not a separate unit. It runs through the course, and each row below is one idea that a week carries.
+
+| Week | Idea | Where the book covers it |
+| --- | --- | --- |
+| Week 1 | Threat model and sandbox | [Threat model](../lessons/cs/01-reading-an-adversarial-program.md#threat-model), [Sandbox](../lessons/cs/01-reading-an-adversarial-program.md#sandbox) |
+| Week 1 | Trojan Source: a hidden character changes what a reader sees | [Trojan Source](../lessons/cs/01-reading-an-adversarial-program.md#trojan-source-characters-you-cannot-see), exercise [F2](../lessons/exercises.md#f2-trojan-source-hide-a-character-then-find-it-verified) |
+| Week 12 | Regular-expression denial of service, and code that runs in a match | [Denial of service](../lessons/cs/08-abstraction-leaks-and-implementation-dependence.md#regular-expression-denial-of-service), [code in a match](../lessons/cs/09-comparative-case-studies.md#regex-search-with-side-effects-and-deliberate-failure) |
+| Week 13 | Unspecified behavior is attack surface | [Undefined, unspecified and implementation-defined behavior](../lessons/cs/08-abstraction-leaks-and-implementation-dependence.md#undefined-unspecified-and-implementation-defined-behavior) |
+| Week 14 | Language-theoretic security and weird machines | [Language-theoretic security](../lessons/cs/05-formal-languages-as-computational-substrates.md#language-theoretic-security), [Weird machines](../lessons/cs/05-formal-languages-as-computational-substrates.md#weird-machines) |
+| Week 15 | Deserialization, and the claim "it is only data" | [Serialization and deserialization](../lessons/cs/06-state-beyond-variables.md#serialization-deserialization-and-object-pickling) |
+| Week 15 | Capability and authority | [Capability and authority](../lessons/cs/01-reading-an-adversarial-program.md#capability-and-authority) |
 
 ## How to think about problem-solving differently
 
