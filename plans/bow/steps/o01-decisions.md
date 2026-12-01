@@ -1,6 +1,6 @@
 ---
 id: o01-decisions
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/bow/records/o01-decisions.md
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: grep -Eq '^approved-on: 20[0-9]{2}-[0-9]{2}-[0-9]{2}' plans/bow/records/o01-decisions.md && test "$(grep -c '^b0[0-9]-[a-z-]*: .' plans/bow/records/o01-decisions.md)" -ge 8
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-01T18:31:14Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Operator: the decisions of the owner
 
