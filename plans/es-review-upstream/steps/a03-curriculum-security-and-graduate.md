@@ -1,6 +1,6 @@
 ---
 id: a03-curriculum-security-and-graduate
-status: pending
+status: done
 depends_on: [a02-chapter-outcomes]
 touches:
   - docs/curriculum.md
@@ -14,7 +14,7 @@ gate: grep -qi 'security' docs/curriculum.md && grep -q 'Graduate track' docs/cu
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command passed (curriculum and book build --check, git diff --check), 2026-11-30. Links not fetched: no network. See records/a03.md."
 ---
 # Curriculum: name the security strand and add a graduate track with primary sources
 
