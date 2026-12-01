@@ -80,7 +80,7 @@ of the previous pass's captures. That is a register machine, and the match is th
 | Piece | What it is |
 |---|---|
 | State | numbers are runs of `x`: 1 = total so far, 2 = the digit peeked last pass, 3 = rest of the digit tape, 4 = the log of finished cards, 5 = hours of the card added last pass |
-| Hours 10 to 19 | the table `0:xxxxxxxxxx|1:xxxxxxxxxxx|...` is *in the subject*; the pattern splices the previous pass's digit in (`${CMAKE_MATCH_2}:`) and captures that row. The staircase is the 10 to 19 |
+| Hours 10 to 19 | the table `0:xxxxxxxxxx\|1:xxxxxxxxxxx\|...` is *in the subject*; the pattern splices the previous pass's digit in (`${CMAKE_MATCH_2}:`) and captures that row. The staircase is the 10 to 19 |
 | Running total | the next subject starts with `${CMAKE_MATCH_1}${CMAKE_MATCH_5}`: string concatenation of unary numbers |
 | Stop rule | the first test: `NOT` (total so far + last card matches a **41-character literal**). Exactly 40 continues. Mutating the literal changes the behavior (`check.sh` does) |
 | Loop control | the loop ends when the match says no. The regex stunt entries' "return no match, on purpose" is simply what stops this one |
