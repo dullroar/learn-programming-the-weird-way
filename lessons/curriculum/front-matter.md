@@ -9,3 +9,7 @@
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 <p style="margin-top: 3em; font-size: 9pt; color: #444;">Copyright &#169; 2026 Jim Lehmer and Ken Astl. Released under the MIT License.<br/>Source: <a href="{{REPOSITORY_WEB_URL}}">{{REPOSITORY_WEB_LABEL}}</a></p>
 </section>
+
+<section class="otheredition" lang="es">
+<p><strong>¿Prefieres leer en español?</strong> Este programa del curso tiene una edición en español: <a href="https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro/blob/HEAD/programa-del-curso.pdf"><em>Programa del curso</em></a></p>
+</section>

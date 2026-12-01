@@ -1,6 +1,6 @@
 ---
 id: x01-other-edition
-status: pending
+status: done
 depends_on: [a02-chapter-references]
 touches:
   - lessons/**
@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: test "$(grep -c 'Prefieres leer en español' README.md)" -eq 1 && grep -q 'bicho-raro#readme' README.md && test "$(grep -rl 'Prefieres leer en español' lessons docs | grep -v '/out/' | wc -l)" -ge 3 && grep -q 'Prefieres leer en español' TRANSLATING.md && test -s plans/bow/records/x01-other-edition.md && python3 lessons/study-guides/build.py --check && python3 lessons/curriculum/build.py --check && python3 lessons/book/build.py --check && ( for t in lessons/book/test_cs.py lessons/book/test_curriculum.py lessons/book/test_diagrams.py lessons/book/test_document_links.py lessons/book/test_editorial.py lessons/book/test_repo_identity.py lessons/book/test_repo_links.py lessons/book/test_study_guides.py; do python3 $t > /dev/null 2>&1 || { echo "FAIL $t"; exit 1; }; done ) && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T18:41:40Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Add one Spanish paragraph that points to the Spanish edition
 

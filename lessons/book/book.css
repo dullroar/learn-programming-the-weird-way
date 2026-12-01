@@ -40,6 +40,7 @@ header#title-block-header { display: none; }
 .book-authors { font: 16pt/1.6 "DejaVu Sans", sans-serif; }
 .copyrightpage { font-size: 8.5pt; line-height: 1.4; break-after: page; padding-top: 12cm; }
 .copyrightpage p { margin: 0 0 .8em; }
+.otheredition { font-size: 10pt; break-after: page; padding-top: 2cm; }
 nav#TOC { break-after: page; }
 nav#TOC ul { list-style: none; padding-left: 1.2em; }
 nav#TOC > ul { padding-left: 0; }
