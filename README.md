@@ -143,6 +143,7 @@ src/
   m4/                         # m4: a macro that expands itself until ifelse says stop
   tcl/                        # Tcl: a while loop, dicts, bound SQL parameters, optional Tk window
   tcl-weird/                  # Tcl: the program lives in SQLite; a recursive trigger is the loop
+  sqlite-weird/               # SQLite: a recursive query runs a circuit stored in rows
   awk/                        # AWK: portable POSIX awk, one while in BEGIN
   awk-weird/                  # AWK (gawk): RS="[0-9]" over /dev/urandom; each digit is a die roll
   JavaChallenge1/             # Java (Ken): the same bodiless-loop trick, Java style

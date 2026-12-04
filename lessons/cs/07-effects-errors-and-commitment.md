@@ -294,6 +294,7 @@ sequenceDiagram
 | --- | --- | --- | --- |
 | [`forth`](../../src/forth/README.md) | Forth | demonstrates | That this Forth program needs one `begin ... until` and a pipe to be a whole program. |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demonstrates | That Perl can execute code during a regex match. |
+| [`sqlite-weird`](../../src/sqlite-weird/README.md) | SQLite | demonstrates | That database rows can describe a NAND circuit, and a recursive query can clock it. |
 | [`tcl`](../../src/tcl/README.md) | Tcl | demonstrates | That idiomatic Tcl uses procedures in a namespace, dicts for records, braced `expr` and `db eval` to bind Tcl variables into SQL. |
 
 ## Idempotence

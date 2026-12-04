@@ -49,6 +49,7 @@ State is whatever a program remembers between steps. Without it, nothing could b
 | [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demonstrates | That regex callouts can serve as a tiny instruction set. |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demonstrates | That Perl can execute code during a regex match. |
 | [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demonstrates | That a program can be one line of text that substitutions rewrite until none applies: a Markov algorithm, with a catastrophic-backtracking regex as its clock. |
+| [`sqlite-weird`](../../src/sqlite-weird/README.md) | SQLite | demonstrates | That database rows can describe a NAND circuit, and a recursive query can clock it. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demonstrates | That an archive's physical layout can set the pace of a program: tar's checkpoints are a clock, and each tick moves a state machine by one step. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demonstrates | That Tcl code is just strings, so it can live in a database and be fetched, defined and run on demand, with SQLite triggers as the control flow. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demonstrates | That a markup parser can run a program while it describes a UI. |
@@ -335,6 +336,7 @@ The host code runs one `INSERT` and has no loop. The trigger belongs to the tabl
 
 | Entry | Language | How it relates | What it teaches |
 | --- | --- | --- | --- |
+| [`sqlite-weird`](../../src/sqlite-weird/README.md) | SQLite | demonstrates | That database rows can describe a NAND circuit, and a recursive query can clock it. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demonstrates | That Tcl code is just strings, so it can live in a database and be fetched, defined and run on demand, with SQLite triggers as the control flow. |
 
 ## Serialization, deserialization and object pickling

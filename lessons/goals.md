@@ -48,6 +48,7 @@ Every weird entry forces you to name the machine hiding inside a language. Once 
 | POSIX find | A tree walk that grows the tree it is walking | The path from the start directory to the directory being visited | [find](languages/find.md) |
 | Python | A function that `iter` calls until it returns the sentinel `False` | Attributes of one state object passed to the lambda | [csharp-linq-xaml](languages/csharp-linq-xaml.md#the-one-statement-ports-same-trick-different-machinery) |
 | Rust | A chain of values from `successors`, which stops at `None` | A new immutable `DemoBatch` for every step; nothing is mutated | [csharp-linq-xaml](languages/csharp-linq-xaml.md#the-one-statement-ports-same-trick-different-machinery) |
+| SQLite, weirder | A bounded NAND circuit simulator clocked by a recursive CTE | An ordered netlist and JSON wire arrays saved as execution-trace rows | [tcl](languages/tcl.md) |
 | Tcl | Ordinary: a `while` loop that draws first and saves afterwards | Dicts and Tcl variables, saved in one `db transaction` | [tcl](languages/tcl.md) |
 | Tcl | A string-command interpreter whose command lookup can be hooked | A TEMP table of proc source, and the depth of trigger recursion | [tcl](languages/tcl.md#sqlite-as-the-program) |
 | XAML | An object-graph constructor that runs methods as it parses | Document order, plus "carrier" arrays | [csharp-linq-xaml](languages/csharp-linq-xaml.md#xaml) |

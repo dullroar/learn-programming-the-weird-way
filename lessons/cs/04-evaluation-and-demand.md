@@ -74,6 +74,7 @@ The values 1 to 5 are only a sample. Haskell's call-by-need *remembers* an evalu
 | [`find-gnu`](../../src/find-gnu/README.md) | GNU find | declarative |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | declarative |
 | [`find-posix`](../../src/find-posix/README.md) | POSIX find | declarative |
+| [`sqlite-weird`](../../src/sqlite-weird/README.md) | SQLite, weirder | declarative |
 | [`xaml`](../../src/xaml/README.md) | XAML | declarative |
 
 ## Evaluation strategies
@@ -474,3 +475,4 @@ It matters here because several entries move control out of statements and into 
 | [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | C#, LINQ | demonstrates | That a chain of LINQ methods can express the entire program. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demonstrates | That C# query syntax can express the computation and order its effects. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | analogy | That GNU Make can do arithmetic and loop in its own syntax, without a shell for either. |
+| [`sqlite-weird`](../../src/sqlite-weird/README.md) | SQLite | demonstrates | That database rows can describe a NAND circuit, and a recursive query can clock it. |
