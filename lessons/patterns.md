@@ -126,6 +126,7 @@ Each track stores "what happens next" somewhere that is not a loop counter: in t
 | The path from the start directory to the directory being visited | [find](languages/find.md): [`find-posix`](../src/find-posix/README.md) |
 | Attributes of one state object passed to the lambda | [csharp-linq-xaml](languages/csharp-linq-xaml.md#the-one-statement-ports-same-trick-different-machinery): [`PythonChallenge1`](../src/PythonChallenge1/README.md) |
 | A new immutable `DemoBatch` for every step; nothing is mutated | [csharp-linq-xaml](languages/csharp-linq-xaml.md#the-one-statement-ports-same-trick-different-machinery): [`RustChallenge1`](../src/RustChallenge1/README.md) |
+| An ordered netlist and JSON wire arrays saved as execution-trace rows | [tcl](languages/tcl.md): [`sqlite-weird`](../src/sqlite-weird/README.md) |
 | Dicts and Tcl variables, saved in one `db transaction` | [tcl](languages/tcl.md): [`tcl`](../src/tcl/README.md) |
 | A TEMP table of proc source, and the depth of trigger recursion | [tcl](languages/tcl.md#sqlite-as-the-program): [`tcl-weird`](../src/tcl-weird/README.md) |
 | Document order, plus "carrier" arrays | [csharp-linq-xaml](languages/csharp-linq-xaml.md#xaml): [`xaml`](../src/xaml/README.md) |

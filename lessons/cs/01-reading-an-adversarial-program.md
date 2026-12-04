@@ -77,7 +77,7 @@ A sandbox is a restricted place where untrusted code can run without being trust
 
 **In this repo:**
 
-**Applies to every entry** (40). Every entry documents a Linux container or Windows Sandbox command. Where an entry supplies a check script, see its README for how to run the checks.
+**Applies to every entry** (41). Every entry documents a Linux container or Windows Sandbox command. Where an entry supplies a check script, see its README for how to run the checks.
 
 ## Principle of least privilege
 
@@ -110,7 +110,7 @@ Code review means that another person reads your code before it is accepted. It 
 
 **In this repo:**
 
-**Applies to every entry** (40). Every entry README has a How the stunt works section, the plain-English account that a reviewer reads the code against, and the gate refuses a new entry without it.
+**Applies to every entry** (41). Every entry README has a How the stunt works section, the plain-English account that a reviewer reads the code against, and the gate refuses a new entry without it.
 
 ## Trojan Source: characters you cannot see
 

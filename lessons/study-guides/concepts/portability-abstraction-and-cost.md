@@ -89,7 +89,7 @@ The `assurance` key of each README records the weakest dependency of the mechani
 
 | Assurance tally | Entries |
 | --- | --- |
-| **17** entries are guaranteed | The ports, the LINQ entries, plain COBOL, Haskell, Forth, Lisp and awk, the JavaScript entries and `regex-dotnet`. |
+| **18** entries are guaranteed | The ports, the LINQ entries, plain COBOL, Haskell, Forth, Lisp and awk, the JavaScript entries, `regex-dotnet` and the SQLite NAND circuit. |
 | **16** are implementation-permitted | Both APL entries, `awk-weird`, `cobol-weird`, `forth-weird`, `haskell-weird`, `lisp-weird`, `m4`, `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, both tar entries, Tcl, `tcl-weird` and `ex-weird`. |
 | **7** are accidentally exploited | `cmake`, `ed-weird`, `find-gnu`, `find-posix`, `make-gnu`, `regex-sed` and `xaml`. |
 

@@ -88,6 +88,12 @@ Legitimate uses: **loading code on demand** (Tcl's own `unknown` already calls `
 
 See [exercises](../exercises.md#b12-tcl-edit-the-program-in-the-database-verified).
 
+## SQLite as the computer
+
+The [SQLite NAND-gate entry](../../src/sqlite-weird/README.md) takes Tcl out of the loop. SQLite stores the circuit as rows, and a recursive query evaluates the rows in order. Each step reads two wires and appends one NAND output to the wire array. The final wires hold the new total and the stop decision.
+
+Compare the two approaches. In the Tcl entry, a trigger inserts a card and fires itself again. In the SQLite entry, one insert starts the run, and the recursive query supplies the clock. Its [execution trace](../../src/sqlite-weird/README.md#how-the-stunt-works) lets you follow the signal from one gate to the next.
+
 ## Quirks
 
 - **Triggers reject a qualified table name in `INSERT`.** Inside the trigger, `main.demo_timecards` is an error; the unqualified name is required, while the `AFTER INSERT ON main.demo_timecards` line does qualify, because a TEMP trigger watches a table in the main database.
@@ -107,6 +113,29 @@ When your code genuinely belongs with your data: a rules engine where rules are 
 ## How each program runs
 
 Each picture below is the `## Program Flow` section of an entry's README, copied here by the build. It shows how that program makes the work happen: what the language, runtime or tool really does. [The introduction](../intro.md#what-the-challenge-does) shows what the challenge asks for and where entries differ.
+
+### Program flow of `sqlite-weird`
+
+From [`sqlite-weird`](../../src/sqlite-weird/README.md) ([source section](../../src/sqlite-weird/README.md#program-flow)).
+
+```mermaid
+flowchart TD
+    accTitle: A recursive query clocks a NAND computer
+    accDescr: An insert starts a trigger that loads inputs, evaluates ordered NAND gates and saves each tick. The stop wire chooses another card or a completed ledger.
+    A["INSERT into run_demo"] --> B["Trigger creates a run and loads input bits"]
+    B --> C["Recursive CTE reads the next gate row"]
+    C --> D["Append NAND of its two input wires"]
+    D --> E{{"Final gate reached?"}}
+    E -->|no| C
+    E -->|yes| F{{"Stop wire is 1?"}}
+    F -->|no| G["Copy sum bits to inputs and draw next hours"]
+    G --> C
+    F -->|yes| H["Save trace and derive ledger atomically"]
+```
+
+**What this shows:** one recursive CTE is the clock, and one step evaluates one NAND gate. At the card boundary, the sum wires become the next input wires. A five-card guard aborts a broken circuit that never halts.
+
+**Why this mechanism matters:** the database's ordinary rows specify the machine's wiring, while the recursive query interprets those rows. Changing a connection changes the answer; changing the stop gate changes when the machine stops. The trace makes both effects inspectable.
 
 ### Program flow of `tcl`
 
@@ -161,5 +190,5 @@ sequenceDiagram
 ## Computer science behind this page
 
 <!-- BEGIN GENERATED concepts:languages/tcl.md -->
-The computer-science ideas behind this page: [Arbitrary code execution](../cs/01-reading-an-adversarial-program.md#arbitrary-code-execution), [Control flow](../cs/03-control-flow-and-continuations.md#control-flow), [Recursion](../cs/03-control-flow-and-continuations.md#recursion), [Interpreters and virtual machines](../cs/05-formal-languages-as-computational-substrates.md#interpreters-and-virtual-machines), [State](../cs/06-state-beyond-variables.md#state), [Scope and binding](../cs/06-state-beyond-variables.md#scope-and-binding), [Homoiconicity: code as data](../cs/06-state-beyond-variables.md#homoiconicity-code-as-data), [Reflection and metaprogramming](../cs/06-state-beyond-variables.md#reflection-and-metaprogramming), [Database triggers](../cs/06-state-beyond-variables.md#database-triggers), [Serialization, deserialization and object pickling](../cs/06-state-beyond-variables.md#serialization-deserialization-and-object-pickling), [Transactions](../cs/07-effects-errors-and-commitment.md#transactions), [Callbacks](../cs/10-events-callbacks-and-reactive-control-flow.md#callbacks).
+The computer-science ideas behind this page: [Arbitrary code execution](../cs/01-reading-an-adversarial-program.md#arbitrary-code-execution), [Representing state](../cs/02-what-counts-as-a-machine.md#representing-state), [Control flow](../cs/03-control-flow-and-continuations.md#control-flow), [Recursion](../cs/03-control-flow-and-continuations.md#recursion), [Dataflow programming](../cs/04-evaluation-and-demand.md#dataflow-programming), [Interpreters and virtual machines](../cs/05-formal-languages-as-computational-substrates.md#interpreters-and-virtual-machines), [State](../cs/06-state-beyond-variables.md#state), [Scope and binding](../cs/06-state-beyond-variables.md#scope-and-binding), [Homoiconicity: code as data](../cs/06-state-beyond-variables.md#homoiconicity-code-as-data), [Reflection and metaprogramming](../cs/06-state-beyond-variables.md#reflection-and-metaprogramming), [Database triggers](../cs/06-state-beyond-variables.md#database-triggers), [Serialization, deserialization and object pickling](../cs/06-state-beyond-variables.md#serialization-deserialization-and-object-pickling), [Transactions](../cs/07-effects-errors-and-commitment.md#transactions), [Callbacks](../cs/10-events-callbacks-and-reactive-control-flow.md#callbacks).
 <!-- END GENERATED concepts:languages/tcl.md -->
