@@ -140,7 +140,7 @@ FROM trace WHERE gate=13 ORDER BY run_id,card;
 
 The last query shows card input arrays before any gate runs. [report.sql](report.sql) contains the full SQL used for the human-readable circuit explanation.
 
-## What check.sh enforces
+## What `check.sh` enforces
 
 ```sh
 bash src/sqlite-weird/check.sh
