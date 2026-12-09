@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Run plan preflight on all plans
+        run: python3 scripts/plan_preflight.py --all
       - uses: actions/setup-node@v6
         with:
           node-version: "24.15.0"
