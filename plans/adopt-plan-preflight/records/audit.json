@@ -1,0 +1,10 @@
+{
+  "base_sha": "c3bc99450c592fc93edcefa298bc0c703f3f0392",
+  "checker_before": null,
+  "pin": "11adb408ed5b43cc79aca476c6a4cdb1eac663c9",
+  "project_check": "none",
+  "workflows": [
+    ".github/workflows/pdf-release-gate.yml",
+    ".github/workflows/sandbox-gate.yml"
+  ]
+}
