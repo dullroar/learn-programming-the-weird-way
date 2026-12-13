@@ -10,8 +10,8 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `master`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/pdf-release-gate.yml](../../.github/workflows/pdf-release-gate.yml) runs on pull_request, push, workflow_dispatch with jobs pdf-release. Entry points include `python3 scripts/plan_preflight.py --all`.
-- [.github/workflows/sandbox-gate.yml](../../.github/workflows/sandbox-gate.yml) runs on workflow_dispatch with jobs Scope check, Linux sandbox, Windows runner.
+- [.github/workflows/pdf-release-gate.yml](../../../.github/workflows/pdf-release-gate.yml) runs on pull_request, push, workflow_dispatch with jobs pdf-release. Entry points include `python3 scripts/plan_preflight.py --all`.
+- [.github/workflows/sandbox-gate.yml](../../../.github/workflows/sandbox-gate.yml) runs on workflow_dispatch with jobs Scope check, Linux sandbox, Windows runner.
 
 Trace `lessons/book/build.py`, the book tests and sandbox selection through book YAML and repository metadata, diagram inventory, lesson paths and exercise IDs. Count reads across check and build steps for a single release candidate. Compare link and outline assertions and pass a validated manifest to consumers when it preserves formatting and diagnostics.
 

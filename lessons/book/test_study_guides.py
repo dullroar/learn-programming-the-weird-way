@@ -7,11 +7,47 @@ scratch folder, breaks one thing, and checks that the right problem is reported,
 repository is touched. Needs only the Python standard library.
 """
 import os, re, shutil, sys, tempfile, unittest
+from unittest.mock import patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import study_guides as sg
 
 REPO = sg.REPO
+
+
+class HeadingSnapshot(unittest.TestCase):
+    def test_all_guides_share_one_heading_snapshot(self):
+        target = os.path.join(sg.LESSONS, "exercises.md")
+        with patch.object(sg, "read", wraps=sg.read) as read:
+            self.assertEqual(sg.check_all(), [])
+            self.assertEqual(sum(os.path.abspath(call.args[0]) == target for call in read.call_args_list), 1)
+
+    def test_reuses_targets_and_refreshes_on_next_invocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = os.path.join(tmp, "lessons", "study-guides")
+            os.makedirs(root)
+            book = os.path.join(tmp, "lessons", "book")
+            os.makedirs(book)
+            with open(os.path.join(book, "link-hosts.txt"), "w") as f:
+                f.write("example.org\n")
+            target = os.path.join(root, "target.md")
+            with open(target, "w") as f:
+                f.write("# First\n")
+            text = "[a](target.md#first) [b](./target.md#first)"
+            with patch.object(sg, "read", wraps=sg.read) as read:
+                self.assertEqual(sg.check_links("guide.md", text, tmp), [])
+                self.assertEqual(sum(call.args[0] == target for call in read.call_args_list), 1)
+            stat = os.stat(target)
+            with open(target, "w") as f:
+                f.write("# Other\n")
+            os.utime(target, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            problems = sg.check_links("guide.md", text, tmp)
+            self.assertEqual(len(problems), 2)
+            self.assertTrue(all("missing heading" in p for p in problems))
+            os.remove(target)
+            problems = sg.check_links("guide.md", text, tmp)
+            self.assertEqual(len(problems), 2)
+            self.assertTrue(all("missing file" in p for p in problems))
 
 
 def snapshot(dest):

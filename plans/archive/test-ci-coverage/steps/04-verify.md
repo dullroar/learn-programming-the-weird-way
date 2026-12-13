@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check"
 requirements: [R4]
-evidence: ""
+evidence: "Three paired native gates, 165 retained tests and four added tests, six byte-identical release outputs per pair, three regression controls, exact hosted PDF release gate, unchanged workflows."
 ---
 
 # Prove coverage and pipeline parity

@@ -90,6 +90,7 @@ def check_curriculum(text=None, repo=REPO):
     # links: relative ones resolve to a file and a heading, external ones use an allowed host over https
     stripped = re.sub(r"```.*?```", "", text, flags=re.S)
     base = os.path.dirname(SOURCE)
+    heading_cache = {}
     for m in study_guides.LINK.finditer(stripped):
         target = m.group(2)
         if re.match(r"[a-z][a-z0-9+.-]*:", target):
@@ -98,7 +99,7 @@ def check_curriculum(text=None, repo=REPO):
         full = os.path.normpath(os.path.join(base, path)) if path else SOURCE
         if not os.path.exists(full):
             add(f"link to a missing file: {target}")
-        elif frag and full.endswith(".md") and frag not in study_guides.anchors(study_guides.read(full)):
+        elif frag and full.endswith(".md") and frag not in study_guides.file_anchors(full, heading_cache):
             add(f"link to a missing heading: {target}")
     allowed = study_guides.hosts(repo)
     for url in study_guides.external_urls(stripped):
@@ -143,14 +144,15 @@ def main():
     book = load_book_build()
     book.release_mode()
     checking = "--check" in sys.argv
-    problems = check_curriculum()
+    source = study_guides.read(SOURCE)
+    problems = check_curriculum(source)
     if problems:
         print("\n".join("PROBLEM " + p for p in problems))
         raise SystemExit(f"{len(problems)} curriculum problem(s)")
     print("curriculum: plan, diagram, links and house style ok")
     if not shutil.which("pandoc"):
         raise SystemExit("pandoc not found (https://pandoc.org/installing.html)")
-    texts = {CHAPTER: study_guides.read(SOURCE)}
+    texts = {CHAPTER: source}
     html = book.build_documents(texts, STEM, os.path.join(HERE, "metadata.yaml"), os.path.join(HERE, "front-matter.md"),
                                 HTML, "curriculum", checking, prune_cache=False)
     if checking:

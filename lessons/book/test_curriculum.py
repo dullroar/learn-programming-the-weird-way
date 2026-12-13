@@ -5,7 +5,8 @@
 The first group runs the checks against the real curriculum. The second group breaks one thing in a copy of the text and checks that the right
 problem is reported, so each rule is shown to be able to fail. Nothing in the repository is touched. Needs only the Python standard library.
 """
-import importlib.util, os, re, sys, unittest
+import importlib.util, os, re, sys, tempfile, unittest
+from unittest.mock import MagicMock, patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
@@ -20,6 +21,18 @@ def real():
 
 
 class RealCurriculum(unittest.TestCase):
+    def test_main_renders_the_checked_source(self):
+        book = MagicMock()
+        with patch.object(cb, "load_book_build", return_value=book), \
+             patch.object(cb.study_guides, "read", return_value="checked source") as read, \
+             patch.object(cb, "check_curriculum", return_value=[]) as check, \
+             patch.object(cb.shutil, "which", return_value="pandoc"), \
+             patch.object(sys, "argv", ["build.py", "--check"]):
+            cb.main()
+        read.assert_called_once_with(cb.SOURCE)
+        check.assert_called_once_with("checked source")
+        self.assertEqual(book.build_documents.call_args.args[0], {cb.CHAPTER: "checked source"})
+
     def test_has_no_problems(self):
         self.assertEqual(cb.check_curriculum(), [])
 
@@ -32,6 +45,27 @@ class RealCurriculum(unittest.TestCase):
         for target in ("study-guides/concepts/reading-adversarial-programs.md", "cs/10-events-callbacks-and-reactive-control-flow.md",
                        "exercises.md#f1-test-a-claim-of-your-choice"):
             self.assertIn(target, text)
+
+    def test_heading_snapshot_reuses_and_refreshes_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = os.path.join(tmp, "curriculum.md")
+            target = os.path.join(tmp, "target.md")
+            with open(target, "w") as f:
+                f.write("# First\n")
+            text = "[a](target.md#first) [b](./target.md#first)"
+            with patch.object(cb, "SOURCE", source), patch.object(cb.study_guides, "read", wraps=cb.study_guides.read) as read:
+                problems = cb.check_curriculum(text)
+                self.assertFalse(any("missing heading" in p for p in problems))
+                self.assertEqual(sum(call.args[0] == target for call in read.call_args_list), 1)
+                stat = os.stat(target)
+                with open(target, "w") as f:
+                    f.write("# Other\n")
+                os.utime(target, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+                problems = cb.check_curriculum(text)
+                self.assertEqual(sum("missing heading" in p for p in problems), 2)
+                os.remove(target)
+                problems = cb.check_curriculum(text)
+                self.assertEqual(sum("missing file" in p for p in problems), 2)
 
 
 class BrokenCurriculum(unittest.TestCase):
