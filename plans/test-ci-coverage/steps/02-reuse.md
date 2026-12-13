@@ -1,6 +1,6 @@
 ---
 id: 02-reuse
-status: pending
+status: done
 depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
@@ -12,7 +12,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
-evidence: ""
+evidence: "Guide and curriculum link checks use a fresh heading snapshot per invocation. Exercises reads reduce 107 to one and 30 to one. Retained per-link diagnostics and verified same-path refresh, source validation/render identity and parity. See records/reuse.md."
 ---
 
 # Reuse metadata and consolidate equivalent assertions

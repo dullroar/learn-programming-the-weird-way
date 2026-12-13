@@ -1,0 +1,14 @@
+# Assertion ownership after heading reuse
+
+Baseline: `af4ef8f893a94dc796606b9ecf499e257dd58d1c`; implementation started from `627d1028dc59637be174e03fa7f672a66028a573`. No test or assertion was removed. Reuse affects file reads and parsing, not which links are checked or how many findings are returned. All tests below remain in the PDF release workflow, except the new `main` snapshot test which joins the already-run curriculum test module. Requirement: R2, preserving the PDF release and editorial gates.
+
+| Existing owner and assertion | Input and boundary | Retained owner and consumers | Evidence |
+| --- | --- | --- | --- |
+| `RealRepository.test_every_rule_passes_on_the_real_guides`: all guide checks pass | Real checked-out guides; complete `check_all` | Same ID; `test_study_guides.py`, guide `--check` and PDF release | Existing test passes; `HeadingSnapshot.test_all_guides_share_one_heading_snapshot` proves reuse across guides. |
+| `Mutations.test_a_link_to_a_missing_file_or_heading_is_caught` | Mutated guide and scratch target | Same ID; `test_study_guides.py` and PDF release | Existing negative test passes; `HeadingSnapshot.test_reuses_targets_and_refreshes_on_next_invocation` checks two findings, normalized aliases, fresh same-mtime edit and missing file. |
+| `Mutations.test_a_line_link_whose_text_and_anchor_disagree_is_caught`, `Mutations.test_a_source_line_anchor_out_of_range_is_caught` | Guide links into non-Markdown files | Same IDs; `test_study_guides.py` and PDF release | Existing negative tests pass; non-Markdown checks and per-link ordering remain unchanged. |
+| `RealCurriculum.test_has_no_problems`, `BrokenCurriculum.test_a_broken_link_is_reported` | Real curriculum and mutated missing file/heading | Same IDs; `test_curriculum.py`, curriculum `--check` and PDF release | Existing tests pass; `RealCurriculum.test_heading_snapshot_reuses_and_refreshes_targets` proves one read and refresh on subsequent invocation. |
+| `Outline.test_html_contents_match` and other `Outline` tests | Printed numbers, ordering, and produced book HTML | Same IDs; `test_outline.py` and PDF release | Distinct boundary from target-link checking; no consolidation. |
+| `LinkTarget` and `Resolver` tests in `test_repo_links.py`, `PublicationLinks` in `test_document_links.py` | URL resolution and actual publication output, respectively | Same IDs; their editorial workflow checks | Distinct publication assertions; no consolidation. |
+
+`RealCurriculum.test_main_renders_the_checked_source` additionally verifies that the exact source text validated by the curriculum CLI reaches the book document builder. Same-process fixed scratch comparison of pre-change and candidate validators returned identical ordered findings: valid repositories, six guide findings and six curriculum findings, including missing targets, repeated missing headings, source-line mismatch and insecure URL. This does not substitute for full render and release verification.

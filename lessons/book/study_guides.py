@@ -170,6 +170,13 @@ def anchors(text):
             out.add(base if n == 0 else f"{base}-{n}")
     return out
 
+def file_anchors(path, cache):
+    """Read each Markdown target once within the caller's validation invocation."""
+    path = os.path.abspath(path)
+    if path not in cache:
+        cache[path] = anchors(read(path))
+    return cache[path]
+
 def sections(text):
     """[(title, body_text, first_line)] for each `##` section, fence-aware; `body_text` excludes the heading line."""
     items = diagrams.scan(text)
@@ -266,7 +273,7 @@ def external_urls(text):
         found.append(u)
     return found
 
-def check_guide(rel, text, repo=None):
+def check_guide(rel, text, repo=None, heading_cache=None):
     """Problems (a list of strings) in one guide. `rel` is its path under lessons/study-guides/."""
     repo = repo or REPO
     where = f"lessons/study-guides/{rel}"
@@ -341,12 +348,14 @@ def check_guide(rel, text, repo=None):
     for entry in EXPECTED_DIAGRAMS.get(rel, []):
         if f"src/{entry}/README.md#program-flow" not in seen_sources:
             add(f"must reuse the Program Flow diagram of src/{entry} (<!-- diagram-source: src/{entry}/README.md#program-flow -->)")
-    problems += check_links(rel, text, repo)
+    problems += check_links(rel, text, repo, heading_cache)
     return problems
 
-def check_links(rel, text, repo=None):
+def check_links(rel, text, repo=None, heading_cache=None):
     """Relative links must resolve (file, heading anchor, or a source line that exists); external links need an allowed host."""
     repo = repo or REPO
+    if heading_cache is None:
+        heading_cache = {}
     where = f"lessons/study-guides/{rel}"
     problems = []
     base = os.path.dirname(os.path.join(repo, "lessons", "study-guides", rel))
@@ -369,7 +378,7 @@ def check_links(rel, text, repo=None):
         if not frag or os.path.isdir(full):
             continue
         if full.endswith(".md"):
-            if frag not in anchors(read(full)):
+            if frag not in file_anchors(full, heading_cache):
                 problems.append(f"{where}: link to a missing heading: {target}")
         else:
             lm = re.fullmatch(r"L(\d+)(?:-L(\d+))?", frag)
@@ -477,12 +486,13 @@ def check_all(repo=None):
     repo = repo or REPO
     root = os.path.join(repo, "lessons", "study-guides")
     problems = check_set(repo)
+    heading_cache = {}
     for g in ALL_GUIDES:
         path = os.path.join(root, g)
         if os.path.isfile(path):
-            problems += check_guide(g, read(path), repo)
+            problems += check_guide(g, read(path), repo, heading_cache)
     for extra in ("README.md",):
-        problems += [p for p in check_links(extra, read(os.path.join(root, extra)), repo)]
+        problems += [p for p in check_links(extra, read(os.path.join(root, extra)), repo, heading_cache)]
     return problems
 
 
