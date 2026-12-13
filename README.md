@@ -156,3 +156,5 @@ LICENSE
 Ken's COBOL, Java, Kotlin, Python and Go ports live here too, folded in with full credit intact in each one's README.
 
 Ready to dig into any of them as a lesson? Start at [Learn Programming the Weird Way!](lessons/README.md).
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
