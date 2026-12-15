@@ -1,6 +1,6 @@
 ---
 id: f01-declare
-status: blocked
+status: pending
 depends_on: []
 touches:
   - test-levels.toml
@@ -50,4 +50,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Orchestrator, 2026-12-15: the first attempt passed the first 14 commands of its full level and stopped on `python lessons/book/build.py --check-diagrams`: the Mermaid CLI, the pinned Chromium headless shell and `weasyprint==70.0` are not on this host. Do not install them. Keep the same `test-levels.toml` as the first attempt, with one change: move the five commands that need that toolchain to `ci_only` (hosted CI installs it in `.github/workflows/pdf-release-gate.yml`): `build.py --check-diagrams`, `test_pdf_lint.py` and the three `--release` builds. `commands` keeps the other 14. Measure them and set `timeout_minutes` to three times the longest run, at least 10. The parity test treats `ci_only` as part of the workflow commands. In the record, name the five CI-only commands and say that the render and PDF gate runs only in hosted CI.
