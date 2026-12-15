@@ -7,6 +7,8 @@ gist: "Read me when: you check how the full level of this repository was declare
 base-commit: 30ee567026b835d81ac36fd447daa364951ff86e
 runner-commit: 866c80f162ca8697a345dbeb5933a33c8434e8ce
 validator: ok
+full-level: passed
+verdict: fresh
 
 ## Commands in `commands` (run on this host)
 

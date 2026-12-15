@@ -1,6 +1,6 @@
 ---
 id: f01-declare
-status: pending
+status: done
 depends_on: []
 touches:
   - test-levels.toml
@@ -13,7 +13,7 @@ requirements: [R1]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && ! grep -q 'levels.regression' test-levels.toml && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-15: gate passed (see Resume notes). Declaration commit c344a53; full level CHECK PASSED; verdict fresh."
 ---
 
 # Declare the full level from the release checks
@@ -49,5 +49,14 @@ Set `status: done`. Fill `evidence` with the gate command, the result and the da
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
+
+Worker, 2026-12-15: declaration commit `c344a53` (base `30ee567`, runner `866c80f`).
+- `python3 -I <runner>/lib/levels.py validate test-levels.toml`: `levels: ok`.
+- `python3 tests/test_levels_parity.py`: 7 tests OK.
+- `python3 -I <runner>/lib/checkpoint.py check . test-levels <scratch>/rt/test-levels c344a53 --level full`: CHECK PASSED (14 commands, 10.6 s).
+- `python3 -I <runner>/lib/evidence.py status . test-levels <scratch>/rt/test-levels`: verdict fresh.
+- Gate command run once: passed.
+- Skipped: the five CI-only commands (render toolchain not on this host). Risk: diagram or PDF fault not seen here. Next check: hosted PDF release gate on the exact head.
+- Not run: `scripts/build_indexes.py`, `scripts/check_context.py` (absent). `plans/AGENTS.md` not created.
 
 Orchestrator, 2026-12-15: the first attempt passed the first 14 commands of its full level and stopped on `python lessons/book/build.py --check-diagrams`: the Mermaid CLI, the pinned Chromium headless shell and `weasyprint==70.0` are not on this host. Do not install them. Keep the same `test-levels.toml` as the first attempt, with one change: move the five commands that need that toolchain to `ci_only` (hosted CI installs it in `.github/workflows/pdf-release-gate.yml`): `build.py --check-diagrams`, `test_pdf_lint.py` and the three `--release` builds. `commands` keeps the other 14. Measure them and set `timeout_minutes` to three times the longest run, at least 10. The parity test treats `ci_only` as part of the workflow commands. In the record, name the five CI-only commands and say that the render and PDF gate runs only in hosted CI.
