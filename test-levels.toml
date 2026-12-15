@@ -1,0 +1,30 @@
+schema_version = 1
+
+[levels.full]
+timeout_minutes = 10
+ci_workflow = ".github/workflows/pdf-release-gate.yml"
+commands = [
+  "python3 scripts/plan_preflight.py --all",
+  "python lessons/book/build.py --check",
+  "python lessons/study-guides/build.py --check",
+  "python lessons/curriculum/build.py --check",
+  "python lessons/book/test_cs.py",
+  "python lessons/book/test_study_guides.py",
+  "python lessons/book/test_curriculum.py",
+  "python lessons/book/test_editorial.py",
+  "python lessons/book/test_repo_links.py",
+  "python lessons/book/test_repo_identity.py",
+  "python lessons/book/test_outline.py",
+  "python lessons/book/test_chapter_references.py",
+  "python lessons/book/test_diagrams.py",
+  "python lessons/book/test_document_links.py",
+]
+# These need the Mermaid CLI, the pinned Chromium headless shell and
+# weasyprint==70.0. Hosted CI installs them in the PDF release gate workflow.
+ci_only = [
+  "python lessons/book/build.py --check-diagrams",
+  "python lessons/book/test_pdf_lint.py",
+  "python lessons/book/build.py --release --artifacts-dir lessons/book/out/pdf-lint/ci-release",
+  "python lessons/study-guides/build.py --release --artifacts-dir lessons/book/out/pdf-lint/ci-release",
+  "python lessons/curriculum/build.py --release --artifacts-dir lessons/book/out/pdf-lint/ci-release",
+]
