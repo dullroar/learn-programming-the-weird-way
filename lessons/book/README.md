@@ -22,7 +22,7 @@ python lessons/book/build.py --check-diagrams   # the full render gate for the P
 
 ## PDF release gate
 
-Every full build lints the PDF it just wrote. Both the book and the study guides use the same hook, including with `--artifacts-dir`. Run the build with `--release` to require WeasyPrint, a complete lint scan and zero errors. Without `--release`, the post-build lint reports diagnostics and the build continues. The HTML-only `--check` routes need no PDF lint dependencies.
+The book, study guides and curriculum use the same PDF lint hook, including with `--artifacts-dir`. Run the build with `--release` to require WeasyPrint, a complete lint scan and zero errors. Without `--release`, the post-build lint reports diagnostics and the build continues. The HTML-only `--check` routes need no PDF lint dependencies.
 
 ```bash
 # From the repository root, in the Python environment used for the builds.
@@ -30,21 +30,18 @@ python -m pip install -r lessons/book/requirements-pdf-lint.txt
 
 # Check finished PDFs without invoking Pandoc, Mermaid or WeasyPrint.
 python lessons/book/lint_pdf.py --release \
-  --json lessons/book/out/pdf-lint/both.json \
+  --json lessons/book/out/pdf-lint/publications.json \
   --annotate-dir lessons/book/out/pdf-lint/pages \
   learn-programming-the-weird-way.pdf \
-  learn-programming-the-weird-way-study-guides.pdf
-
-# Run the same ordered gates as CI, with the build and diagram tools installed.
-python lessons/book/build.py --check
-python lessons/study-guides/build.py --check
-python lessons/book/build.py --check-diagrams
-python lessons/book/test_pdf_lint.py
-python lessons/book/build.py --release
-python lessons/study-guides/build.py --release
+  learn-programming-the-weird-way-study-guides.pdf \
+  curriculum.pdf
 ```
 
-The standalone CLI uses the publication filenames to select the book and study-guide sentinels. Use `--profile book` or `--profile study-guides` for a renamed copy, or `--profile letter` for geometry on a fixture. Its exit codes are **0** for a complete scan with zero errors, **1** for a completed scan with errors and **2** for an incomplete scan or invocation failure. Warnings are advisory in every mode. `--release` also rasterizes every page at low resolution and fails on a rasterizer exception or an entirely white render with substantial detected content. The [PDF release workflow](../../.github/workflows/pdf-release-gate.yml) builds both documents from source and uploads the lint diagnostics on failure.
+For the complete local sequence, follow [Verification](../../AGENTS.md#verification). The [PDF release workflow](../../.github/workflows/pdf-release-gate.yml) checks the sources, runs editorial tests, renders diagrams, tests the linter and builds all three publications. It uploads lint diagnostics on failure.
+
+The standalone CLI uses the publication filenames to select the book and study-guide sentinels. Use `--profile book` or `--profile study-guides` for a renamed copy. The curriculum uses the default `letter` profile. Its [build script](../curriculum/build.py) checks the page limit separately.
+
+The linter returns **0** for a complete scan with zero errors, **1** for a completed scan with errors and **2** for an incomplete scan or invocation failure. Warnings are advisory in every mode. `--release` also rasterizes every page at low resolution and fails on a rasterizer exception or an entirely white render with substantial detected content.
 
 The linter derives Letter size and its content rectangle from `book.css`. It checks the MediaBox and CropBox within 0.1 pt, the page edge within 1 pt, and the content margin within 1.5 pt. The placement tolerances allow small variations in glyph metrics. The initial scan also exposed a table and two highlighted listings with measurable intrusions well above these tolerances. Title, copyright, TOC and index content use the regular margins. The footer exemption requires the physical page number, the expected font and size, and a centered position in the footer.
 
