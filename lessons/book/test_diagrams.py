@@ -255,7 +255,8 @@ class RealRender(unittest.TestCase):
             figs, errors = diagrams.render_all(self.r, {self.SHAPES: "a"})
             self.assertEqual(errors, [])
             fig = figs[self.SHAPES]
-            drawn = (read(fig.svg), open(fig.png, "rb").read())
+            with open(fig.png, "rb") as png:
+                drawn = (read(fig.svg), png.read())
             if attempt == 1:
                 first = drawn
             else:
