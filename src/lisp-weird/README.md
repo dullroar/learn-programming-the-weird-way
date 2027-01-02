@@ -98,7 +98,7 @@ Why five? Cards are at least 10 hours, so four cards total at least 40, and 40 i
 
 ### 3. The stop rule is `or`
 
-`deal` ends with `(> (total ledger) 40)`. When it is true the chain stops. After three or four cards the remaining methods are simply never called. The program contains no statement that says "stop".
+`deal` ends with `(> (total ledger) 40)`. When it is true the chain stops. Usually the third or fourth card takes the total over 40 and the remaining methods never run. Four tens make exactly 40, so the fifth method runs. The program contains no statement that says "stop".
 
 ### 4. `:around`, `prog1`, and dynamic binding
 
@@ -137,7 +137,7 @@ You should not do this in production because the control flow is invisible: noth
 
 ## Proof that `or` is the stop rule
 
-`check.sh` rewrites the file, replacing `or` with `progn` (the combination that runs *every* method) and runs it five times: every run deals **all five** cards, the total ending anywhere up to 95. The unmodified file stops after three or four cards. Nothing else changes between the two files, so the combination is what stops it.
+`check.sh` rewrites the file, replacing `or` with `progn` (the combination that runs *every* method) and runs it five times: every run deals **all five** cards, the total ending anywhere up to 95. With `or`, the check looks for at least one run that stops before card five. Only the method combination changed, so that early stop shows what `or` does.
 
 ## Gotchas worth knowing
 

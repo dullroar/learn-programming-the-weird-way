@@ -44,6 +44,10 @@ Every entry builds the same small demo: make up some *Meetings / Coding / Debugg
 
 **ALL OF THESE ARE TESTED AND WORK AS ADVERTISED.** Remember that while reading the code.
 
+## Contributors
+
+Thanks to Ivan Gennaro for reviewing the Spanish edition. His questions led us to check when callbacks run, how Tcl handles a missing command and why a fifth timecard can be necessary. He also spotted the missing link to exercise F2.
+
 ## Disclaimer
 
 **DEMO ONLY.** Every record any of these programs writes is flagged as demo data in a throwaway local file/SQLite database. None of it connects to, or should ever be used for, a real time-reporting system. And please do **not** try any of this at work. Waste your own tokens. :)

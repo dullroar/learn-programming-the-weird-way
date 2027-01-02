@@ -143,7 +143,7 @@ An adversarial program is written to surprise its reader. Treat every program as
 
 - **Ask what it can cause, not what it says.** Names, comments and README text are claims. The source is the evidence.
 - **Separate reading from running.** Read first. Use a passive inspector before you use an interpreter. The tar entries show both roles.
-- **Treat text as input that carries intent.** A hidden character, a file name or an archive member can change what a program does. Exercise F2 shows how.
+- **Treat text as input that carries intent.** A hidden character, a file name or an archive member can change what a program does. Exercise [F2](../lessons/exercises.md#f2-trojan-source-hide-a-character-then-find-it-verified) shows how.
 - **Label each claim.** Is it guaranteed by a specification, permitted by one implementation, or accidentally exploited? Give the evidence for the label.
 - **Follow the commit.** Find which effects survive a failure. Find what truly commits.
 - **Test the boundary.** The shared challenge keeps the first card that takes the total over 40. Exactly 40 continues. Boundaries hide bugs.

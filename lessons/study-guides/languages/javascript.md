@@ -237,7 +237,7 @@ No JavaScript behavior here is merely accidentally exploited. The closest is tha
 
 **Costs to state.**
 
-- **A throw in a scheduled callback has no caller.** It would end the process. The events program wraps every listener so that a throw becomes `failed`, and `failed` removes every listener so that it runs exactly once.
+- **A throw cannot travel back to the function that scheduled the callback.** That function has already returned. Here an uncaught exception would end the process. The events program wraps every listener so that a throw becomes `failed`, and `failed` removes every listener so that it runs exactly once.
 - **Reentrancy.** A listener that emits can re-enter other listeners. The programs avoid it by having each listener do one thing and emit once.
 - **Hidden order dependence.** Listener order is registration order. Reordering the `on(...)` calls changes the program.
 - **Where the techniques are legitimate.** Closures as private state, lazy iterators for large or infinite sources and an emitter with explicit turn boundaries are ordinary JavaScript. The stunts are the empty-body `for` and the absence of any statement loop.

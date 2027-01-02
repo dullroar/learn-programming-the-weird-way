@@ -118,7 +118,7 @@ Read the weird program next to its ordinary sibling. The difference shows exactl
 | `tar-gnu`'s dispatcher passes no part of a member to a shell | **guaranteed** by design, tested | The entry's check enforces it. |
 | `XamlReader.Load` runs `ObjectDataProvider` methods during parsing | **guaranteed** | WPF documents this behavior. The stunt is the use: a documented UI language, used as an interpreter. |
 | GNU `awk`'s `RT` holds the text that matched `RS` | **implementation-permitted** | gawk only. mawk has none, and B13 shows what happens. |
-| `unknown` runs whatever text is in the table | **guaranteed** | Documented Tcl. Safe here only because the table is private. |
+| Tcl calls `unknown` when it cannot find a command | **guaranteed** | Tcl documents the hook. This program supplies the handler. If a row matches the name, the handler defines and calls that procedure. Only the program writes to the private table. |
 | A script that writes to `/dev/fd/3` writes to whatever is on fd 3 | **guaranteed** | Operating-system behavior. The entry assumes its wrapper opened a pipe there. |
 
 **Costs to state.**

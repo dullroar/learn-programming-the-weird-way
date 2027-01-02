@@ -25,7 +25,7 @@ When you finish, you should be able to:
 
 | Term | Meaning here |
 | --- | --- |
-| Callback | A function you hand to someone else, to be called later or from elsewhere. |
+| Callback | A function you pass to other code, which can call it immediately or later. |
 | Event | An announcement that something happened. |
 | Emitter | An object that calls the listeners registered for an event. |
 | Turn | One pass of the event loop. Work queued with `setImmediate` runs on a later turn. |
@@ -149,7 +149,7 @@ emit generate
 **Costs to state.**
 
 - **The trap in the middle.** A synchronous emitter *looks* like events and behaves like recursion. It is correct for the sizes you test and fails at a size you do not.
-- **Throws have no caller.** A throw inside a scheduled callback would end the process. Each listener catches it and emits `failed`.
+- **The scheduling function has returned.** A `try` around `setImmediate` cannot catch a later throw from the callback. The program wraps each listener in a function that catches the error and emits `failed`.
 - **Hidden order.** Listener order is registration order. Reordering registrations changes the program.
 - **Backpressure.** A push has no brake: a producer announces whether or not anyone is ready. The events program is self-paced (one card per turn), and the pull program lets the consumer set the pace. See [Backpressure](../../cs/10-events-callbacks-and-reactive-control-flow.md#backpressure).
 - **Look-alikes.** A window's own loop (`Application.Run`, Tk, GTK) pumps a dispatcher, but nothing in the logic subscribes to anything. The XAML `Loaded` trigger only starts an animation. These are counterexamples in the book, not events.
