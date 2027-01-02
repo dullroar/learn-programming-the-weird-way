@@ -35,11 +35,11 @@ The last line of the output tells you what to look for:
 # PUNCH had 5 OR methods and 3 ran: the class precedence list is the loop, and OR is the stop rule
 ```
 
-Five methods exist. Three or four of them run. Nothing in the program says "stop". Below the `RUN TIME` marker in [`timecards.lisp`](../../src/lisp-weird/timecards.lisp) there is no `loop`, no `if`, no `cond`, no recursion.
+Five methods exist. Three ran in the trace above. A run can use three, four or five methods. Four cards of 10 hours total exactly 40, so the fifth method runs in that case. Nothing in the program says "stop". Below the `RUN TIME` marker in [`timecards.lisp`](../../src/lisp-weird/timecards.lisp) there is no `loop`, no `if`, no `cond`, no recursion.
 
 ### How the hell does that work?
 
-**Method combination.** When a generic function is called and several methods apply, CLOS sorts them most-specific-first and *combines* them. The default combination calls the most specific one, which may call `call-next-method`. But the standard also ships others (`and`, `or`, `progn`, `append`, `list`, `max`, `min`, `+`, `nconc`) that call all the applicable methods for you:
+**Method combination.** When a generic function is called and several methods apply, CLOS sorts them most-specific-first and *combines* them. The default combination calls the most specific one, which may call `call-next-method`. But the standard also ships others (`and`, `or`, `progn`, `append`, `list`, `max`, `min`, `+`, `nconc`) that decide which applicable methods to call and how to combine their results:
 
 ```lisp
 (defgeneric punch (ledger)
